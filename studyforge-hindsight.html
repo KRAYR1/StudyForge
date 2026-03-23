@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyForge — Powered by Hindsight</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1a1410;
+  --bg2:#201a14;
+  --panel:#252018;
+  --panel2:#2c2419;
+  --border:#3d3428;
+  --border2:#4a3f30;
+  --accent:#e8a87c;
+  --accent2:#c97d50;
+  --accent3:#f5c896;
+  --teal:#7eb8a4;
+  --teal2:#a8d5c5;
+  --gold:#d4a95a;
+  --gold2:#f0c878;
+  --green:#89b89a;
+  --rose:#c4796a;
+  --lavender:#9b8ec4;
+  --text:#f0e8dc;
+  --text2:#c8bfb0;
+  --muted:#7a6e60;
+  --muted2:#5c5248;
+  --cs:#7eb8a4;
+  --ece:#e8a87c;
+  --bio:#89b89a;
+  --mech:#d4a95a;
+  --civil:#c4796a;
+  --med:#9b8ec4;
+  --shadow:rgba(0,0,0,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:
+  radial-gradient(ellipse at 15% 15%,rgba(232,168,124,.04) 0%,transparent 55%),
+  radial-gradient(ellipse at 85% 80%,rgba(126,184,164,.04) 0%,transparent 55%),
+  radial-gradient(ellipse at 50% 50%,rgba(212,169,90,.02) 0%,transparent 70%);
+pointer-events:none;z-index:0;}
+
+/* ─── ONBOARDING ─── */
+.onboard-ov{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;}
+.onboard-ov.hidden{display:none;}
+.onboard-card{background:var(--panel);border:1px solid var(--border2);border-radius:20px;padding:48px 52px;max-width:480px;width:90%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.5);}
+.onboard-logo{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--accent3);letter-spacing:1px;margin-bottom:4px;}
+.onboard-logo span{color:var(--teal2);}
+.onboard-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(126,184,164,.1);border:1px solid rgba(126,184,164,.25);border-radius:20px;padding:4px 12px;font-size:11px;color:var(--teal2);font-weight:500;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;}
+.onboard-card h2{font-family:'Playfair Display',serif;font-size:22px;color:var(--text);margin-bottom:8px;}
+.onboard-card p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:28px;}
+.onboard-input-wrap{position:relative;margin-bottom:16px;}
+.onboard-input{width:100%;background:rgba(255,255,255,.04);border:1.5px solid var(--border2);border-radius:10px;padding:13px 16px;color:var(--text);font-family:'Inter',sans-serif;font-size:15px;outline:none;transition:border-color .2s;text-align:center;}
+.onboard-input:focus{border-color:var(--accent);}
+.onboard-input::placeholder{color:var(--muted);}
+.onboard-btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--accent2),var(--accent));border:none;border-radius:10px;color:#1a1410;font-weight:700;font-size:15px;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:.5px;transition:all .2s;}
+.onboard-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(232,168,124,.3);}
+.onboard-select{width:100%;background:rgba(255,255,255,.04);border:1.5px solid var(--border2);border-radius:10px;padding:11px 16px;color:var(--text);font-family:'Inter',sans-serif;font-size:14px;outline:none;cursor:pointer;margin-bottom:16px;}
+.onboard-select option{background:var(--panel);}
+.onboard-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+
+/* ─── APP ─── */
+.app{position:relative;z-index:1;display:flex;min-height:100vh;}
+
+/* ─── SIDEBAR ─── */
+.sidebar{width:240px;min-height:100vh;background:linear-gradient(180deg,var(--panel) 0%,var(--bg) 100%);border-right:1px solid var(--border);padding:0;position:fixed;left:0;top:0;height:100%;display:flex;flex-direction:column;z-index:100;overflow-y:auto;}
+.logo{padding:20px 20px 16px;border-bottom:1px solid var(--border);}
+.logo-top{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--accent2),var(--gold));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.logo h1{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--accent3);letter-spacing:.5px;}
+.logo h1 span{color:var(--teal2);}
+.logo-hint{font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;padding-left:44px;}
+.logo-powered{display:flex;align-items:center;gap:6px;margin-top:10px;padding:5px 10px;background:rgba(126,184,164,.07);border:1px solid rgba(126,184,164,.15);border-radius:7px;}
+.logo-powered span{font-size:9px;color:var(--teal);font-weight:500;letter-spacing:1px;text-transform:uppercase;}
+.logo-powered b{font-size:9px;color:var(--teal2);font-weight:700;letter-spacing:.5px;}
+
+/* ─── PLAYER CARD ─── */
+.player-card{margin:14px;background:linear-gradient(135deg,rgba(232,168,124,.06),rgba(126,184,164,.06));border:1px solid var(--border2);border-radius:12px;padding:14px;}
+.player-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--accent2),var(--gold));display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#1a1410;border:2px solid rgba(232,168,124,.4);box-shadow:0 0 14px rgba(232,168,124,.2);flex-shrink:0;cursor:pointer;transition:all .2s;}
+.avatar:hover{transform:scale(1.05);}
+.player-info h3{font-size:13px;font-weight:600;color:var(--text);}
+.player-info p{font-size:10px;color:var(--teal);}
+.level-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(212,169,90,.1);border:1px solid rgba(212,169,90,.25);border-radius:20px;padding:3px 9px;font-size:10px;color:var(--gold2);font-family:'JetBrains Mono',monospace;margin-top:5px;letter-spacing:.5px;}
+.xp-bar-wrap{margin-top:9px;}
+.xp-label{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:4px;}
+.xp-bar{height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;}
+.xp-fill{height:100%;width:68%;background:linear-gradient(90deg,var(--accent2),var(--gold2));border-radius:3px;transition:width .6s ease;}
+.streak-bar{margin:0 14px 10px;background:rgba(201,125,80,.08);border:1px solid rgba(201,125,80,.2);border-radius:9px;padding:8px 12px;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text2);}
+.streak-bar b{color:var(--accent);font-size:13px;font-family:'JetBrains Mono',monospace;}
+
+/* ─── NAV ─── */
+.nav-section{padding:0 10px;flex:1;}
+.nav-label{font-size:9px;letter-spacing:2.5px;color:var(--muted2);text-transform:uppercase;padding:12px 10px 5px;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:9px;margin-bottom:2px;cursor:pointer;transition:all .2s;font-size:13px;font-weight:500;color:var(--muted);border:1px solid transparent;position:relative;}
+.nav-item:hover{background:rgba(232,168,124,.06);color:var(--accent3);}
+.nav-item.active{background:rgba(232,168,124,.1);border-color:rgba(232,168,124,.2);color:var(--accent3);}
+.nav-item.active::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:2.5px;background:linear-gradient(180deg,var(--accent),var(--gold));border-radius:0 2px 2px 0;}
+.nav-icon{font-size:15px;width:18px;text-align:center;}
+.nav-badge{margin-left:auto;background:var(--rose);color:#fff;font-size:9px;padding:1px 7px;border-radius:10px;font-weight:600;}
+
+/* ─── MAIN ─── */
+.main{margin-left:240px;flex:1;padding:22px 26px;min-height:100vh;}
+
+/* ─── TOPBAR ─── */
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--border);}
+.topbar-left h2{font-family:'Playfair Display',serif;font-size:21px;color:var(--text);font-weight:700;letter-spacing:.5px;}
+.topbar-left p{font-size:12px;color:var(--muted);margin-top:3px;}
+.topbar-right{display:flex;gap:8px;align-items:center;}
+.clock{background:rgba(212,169,90,.08);border:1px solid rgba(212,169,90,.2);border-radius:8px;padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--gold);}
+.hint-btn{padding:6px 14px;background:rgba(126,184,164,.08);border:1px solid rgba(126,184,164,.2);border-radius:8px;font-size:11px;color:var(--teal);cursor:pointer;font-weight:500;transition:all .2s;}
+.hint-btn:hover{background:rgba(126,184,164,.14);}
+
+/* ─── STAT CARDS ─── */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px;}
+.stat-card{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:16px;transition:all .3s;position:relative;overflow:hidden;}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.stat-card.s1::before{background:linear-gradient(90deg,var(--teal),transparent);}
+.stat-card.s2::before{background:linear-gradient(90deg,var(--accent),transparent);}
+.stat-card.s3::before{background:linear-gradient(90deg,var(--green),transparent);}
+.stat-card.s4::before{background:linear-gradient(90deg,var(--gold),transparent);}
+.stat-card:hover{transform:translateY(-2px);border-color:var(--border2);box-shadow:0 8px 24px rgba(0,0,0,.3);}
+.stat-icon{font-size:22px;margin-bottom:7px;}
+.stat-val{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--text);}
+.stat-label{font-size:11px;color:var(--muted);margin-top:3px;letter-spacing:.5px;}
+.stat-delta{font-size:10px;color:var(--green);margin-top:4px;}
+
+/* ─── GRID ─── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.span2{grid-column:1/-1;}
+
+/* ─── PANEL ─── */
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:18px;animation:fadeIn .3s ease;}
+.ph{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px;}
+.pt{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--text);letter-spacing:.3px;}
+.pa{font-size:11px;color:var(--teal);cursor:pointer;font-weight:500;padding:4px 10px;border:1px solid rgba(126,184,164,.25);border-radius:7px;transition:all .2s;background:rgba(126,184,164,.06);}
+.pa:hover{background:rgba(126,184,164,.14);}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── PAGES ─── */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ─── SUBJECT BARS ─── */
+.sub-bars{display:flex;flex-direction:column;gap:10px;}
+.sub-row{display:flex;align-items:center;gap:9px;}
+.sub-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.sub-name{font-size:12px;font-weight:500;width:92px;flex-shrink:0;color:var(--text2);}
+.sub-bg{flex:1;height:6px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden;}
+.sub-fill{height:100%;border-radius:3px;transition:width 1s ease;}
+.sub-time{font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;width:48px;text-align:right;}
+
+/* ─── COMPLETION ─── */
+.comp-list{display:flex;flex-direction:column;gap:11px;}
+.comp-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.comp-sub{font-size:13px;font-weight:500;color:var(--text);}
+.comp-pct{font-family:'JetBrains Mono',monospace;font-size:11px;}
+.comp-bar{height:8px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden;}
+.comp-fill{height:100%;border-radius:4px;transition:width 1.2s ease;}
+
+/* ─── POMODORO ─── */
+.pomo-wrap{display:flex;flex-direction:column;align-items:center;}
+.pomo-ring{width:150px;height:150px;position:relative;margin-bottom:14px;}
+.pomo-ring svg{width:100%;height:100%;transform:rotate(-90deg);}
+.pomo-ring .track{fill:none;stroke:rgba(255,255,255,.05);stroke-width:7;}
+.pomo-ring .prog{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-dasharray:351.86;stroke-dashoffset:0;filter:drop-shadow(0 0 4px var(--accent));transition:stroke-dashoffset .5s linear;}
+.pomo-time{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;color:var(--text);white-space:nowrap;}
+.pomo-phase-lbl{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:9px;color:var(--muted);letter-spacing:2px;white-space:nowrap;text-transform:uppercase;}
+.pomo-btns{display:flex;gap:8px;margin-bottom:10px;}
+.pbtn{padding:8px 17px;border-radius:9px;cursor:pointer;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;border:none;letter-spacing:.5px;transition:all .2s;}
+.pbtn.primary{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#1a1410;}
+.pbtn.secondary{background:rgba(255,255,255,.06);color:var(--text2);border:1px solid var(--border);}
+.pbtn:hover{transform:translateY(-1px);}
+.pbtn:active{transform:scale(.97);}
+.pomo-dots{display:flex;gap:6px;}
+.pdot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--border);}
+.pdot.done{background:var(--accent);border-color:var(--accent);}
+
+/* ─── TIMELINE ─── */
+.timeline{display:flex;flex-direction:column;gap:0;}
+.tl-item{display:flex;gap:12px;padding-bottom:12px;position:relative;cursor:pointer;}
+.tl-item:not(:last-child)::after{content:'';position:absolute;left:14px;top:30px;bottom:0;width:1px;background:var(--border);}
+.tl-dot{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;border:2px solid var(--border);background:var(--panel);color:var(--muted);}
+.tl-dot.done{border-color:var(--green);background:rgba(137,184,154,.1);color:var(--green);}
+.tl-dot.active{border-color:var(--accent);background:rgba(232,168,124,.1);color:var(--accent);}
+.tl-content{flex:1;padding-top:3px;}
+.tl-time{font-size:10px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;}
+.tl-task{font-size:13px;font-weight:600;color:var(--text);margin:2px 0;}
+.tl-detail{font-size:11px;color:var(--muted);}
+
+/* ─── MUSIC ─── */
+.music-wrap{background:rgba(0,0,0,.2);border-radius:10px;padding:12px;display:flex;align-items:center;gap:12px;border:1px solid var(--border);cursor:pointer;transition:all .2s;}
+.music-wrap:hover{border-color:var(--border2);}
+.music-wrap.playing{border-color:rgba(232,168,124,.35);background:rgba(232,168,124,.04);}
+.music-art{width:44px;height:44px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.music-info{flex:1;}
+.music-title{font-size:12px;font-weight:600;color:var(--text);}
+.music-type{font-size:10px;color:var(--teal);margin-bottom:5px;}
+.music-bar{height:3px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden;}
+.music-fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--gold));border-radius:2px;width:0%;}
+.mbtn{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;transition:color .2s;flex-shrink:0;}
+.mbtn:hover{color:var(--accent);}
+
+/* ─── CHALLENGES ─── */
+.ch-list{display:flex;flex-direction:column;gap:8px;}
+.ch-item{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:10px;padding:10px 13px;transition:all .2s;cursor:pointer;}
+.ch-item:hover{border-color:var(--border2);background:rgba(232,168,124,.03);}
+.ch-ico{font-size:20px;width:32px;text-align:center;}
+.ch-inf{flex:1;}
+.ch-inf h4{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.ch-inf p{font-size:10px;color:var(--muted);}
+.ch-rew{text-align:right;}
+.ch-xp{font-size:12px;font-family:'JetBrains Mono',monospace;color:var(--gold);}
+.ch-diff{font-size:9px;padding:2px 7px;border-radius:10px;margin-top:4px;display:inline-block;font-weight:600;}
+.easy{background:rgba(137,184,154,.12);color:var(--green);}
+.med{background:rgba(212,169,90,.12);color:var(--gold);}
+.hard{background:rgba(196,121,106,.12);color:var(--rose);}
+
+/* ─── QUIZ ─── */
+.quiz-list{display:flex;flex-direction:column;gap:8px;}
+.quiz-item{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:9px;padding:10px 13px;transition:all .2s;cursor:pointer;}
+.quiz-item:hover{border-color:var(--border2);}
+.qscore{width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;flex-shrink:0;}
+.qhi{background:rgba(137,184,154,.12);color:var(--green);border:1px solid rgba(137,184,154,.25);}
+.qmid{background:rgba(212,169,90,.12);color:var(--gold);border:1px solid rgba(212,169,90,.25);}
+.qlo{background:rgba(196,121,106,.12);color:var(--rose);border:1px solid rgba(196,121,106,.25);}
+.qi{flex:1;}
+.qi h4{font-size:12px;font-weight:600;color:var(--text);}
+.qi p{font-size:10px;color:var(--muted);}
+
+/* ─── MISTAKES ─── */
+.mistake-list{display:flex;flex-direction:column;gap:8px;}
+.mk-item{background:rgba(196,121,106,.04);border:1px solid rgba(196,121,106,.15);border-radius:9px;padding:11px 14px;display:flex;gap:10px;align-items:flex-start;}
+.mk-item h4{font-size:12px;color:var(--text);font-weight:600;margin-bottom:3px;}
+.mk-item p{font-size:10px;color:var(--muted);}
+.mk-cnt{font-size:9px;background:rgba(196,121,106,.15);color:var(--rose);padding:2px 7px;border-radius:10px;margin-top:4px;display:inline-block;font-weight:600;}
+
+/* ─── FLASHCARD ─── */
+.fc-wrap{perspective:1000px;}
+.flashcard{width:100%;height:135px;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .5s;margin-bottom:13px;}
+.flashcard.flipped{transform:rotateY(180deg);}
+.card-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;}
+.cf{background:linear-gradient(135deg,rgba(232,168,124,.07),rgba(212,169,90,.05));border:1px solid rgba(232,168,124,.2);}
+.cb{background:linear-gradient(135deg,rgba(126,184,164,.07),rgba(137,184,154,.05));border:1px solid rgba(126,184,164,.2);transform:rotateY(180deg);}
+.card-lbl{font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:7px;}
+.card-txt{font-size:14px;font-weight:500;color:var(--text);line-height:1.45;}
+.card-hint{font-size:10px;color:var(--muted);margin-top:7px;}
+.fc-nav{display:flex;justify-content:space-between;align-items:center;}
+.fb{padding:7px 15px;border-radius:7px;cursor:pointer;font-size:11px;font-weight:600;letter-spacing:.5px;border:none;transition:all .2s;}
+.fb.know{background:rgba(137,184,154,.12);color:var(--green);border:1px solid rgba(137,184,154,.25);}
+.fb.again{background:rgba(196,121,106,.12);color:var(--rose);border:1px solid rgba(196,121,106,.25);}
+.fb:hover{transform:scale(1.05);}
+
+/* ─── SCHEDULE ─── */
+.sched-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px;}
+.sday-lbl{text-align:center;font-size:9px;color:var(--muted);text-transform:uppercase;margin-bottom:3px;}
+.sday-block{height:52px;border-radius:7px;background:rgba(255,255,255,.02);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:9px;color:var(--muted);cursor:pointer;transition:all .2s;gap:2px;}
+.sday-block:hover{border-color:var(--border2);}
+.sday-block.has{background:rgba(232,168,124,.06);border-color:rgba(232,168,124,.2);color:var(--accent3);}
+.sday-block.today{border-color:var(--accent);box-shadow:0 0 10px rgba(232,168,124,.15);}
+.stag{font-size:8px;padding:1px 4px;border-radius:3px;}
+
+/* ─── AI COMPANION ─── */
+.chatbox{background:rgba(0,0,0,.2);border-radius:11px;height:280px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;margin-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--border) transparent;}
+.chatbox::-webkit-scrollbar{width:3px;}
+.chatbox::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+.cmsg{display:flex;gap:8px;}
+.cmsg.user{flex-direction:row-reverse;}
+.cav{width:28px;height:28px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;background:linear-gradient(135deg,var(--teal),var(--green));}
+.cbub{max-width:80%;padding:8px 12px;border-radius:11px;font-size:12.5px;line-height:1.55;}
+.cmsg.bot .cbub{background:rgba(126,184,164,.07);border:1px solid rgba(126,184,164,.15);border-radius:3px 11px 11px 11px;}
+.cmsg.user .cbub{background:rgba(232,168,124,.1);border:1px solid rgba(232,168,124,.2);color:var(--text);border-radius:11px 3px 11px 11px;}
+.chat-row{display:flex;gap:8px;}
+.chat-inp{flex:1;background:rgba(255,255,255,.04);border:1.5px solid var(--border);border-radius:9px;padding:9px 13px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;outline:none;transition:border-color .2s;}
+.chat-inp:focus{border-color:rgba(232,168,124,.4);}
+.chat-inp::placeholder{color:var(--muted);}
+.chat-send{padding:9px 16px;background:linear-gradient(135deg,var(--accent2),var(--accent));border:none;border-radius:9px;color:#1a1410;cursor:pointer;font-weight:700;font-size:12px;transition:all .2s;}
+.chat-send:hover{transform:scale(1.04);}
+.chat-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;}
+.chip{font-size:10px;background:rgba(126,184,164,.06);border:1px solid rgba(126,184,164,.18);border-radius:7px;padding:4px 10px;cursor:pointer;color:var(--teal2);transition:all .2s;font-weight:500;}
+.chip:hover{background:rgba(126,184,164,.13);}
+.ai-status{display:flex;align-items:center;gap:7px;padding:8px 12px;background:rgba(0,0,0,.2);border-radius:9px;margin-bottom:12px;border:1px solid var(--border);}
+.ai-status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.ai-model-badge{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+.ai-model-badge span{color:var(--teal2);font-weight:600;}
+.loading-dots span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--teal);margin:0 2px;animation:bounce 1.2s infinite;}
+.loading-dots span:nth-child(2){animation-delay:.2s;}
+.loading-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-5px)}}
+
+/* ─── API SETTINGS PANEL ─── */
+.api-section{background:rgba(126,184,164,.04);border:1px solid rgba(126,184,164,.2);border-radius:12px;padding:16px;margin-bottom:14px;}
+.api-section-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--teal2);margin-bottom:4px;}
+.api-section p{font-size:11px;color:var(--muted);margin-bottom:12px;line-height:1.6;}
+.api-key-row{display:flex;gap:8px;margin-bottom:10px;}
+.api-key-input{flex:1;background:rgba(0,0,0,.3);border:1.5px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12px;outline:none;transition:border-color .2s;}
+.api-key-input:focus{border-color:rgba(126,184,164,.4);}
+.api-key-input::placeholder{color:var(--muted2);font-family:'Inter',sans-serif;font-size:11px;}
+.api-save-btn{padding:9px 16px;background:rgba(126,184,164,.12);border:1px solid rgba(126,184,164,.3);border-radius:8px;color:var(--teal2);cursor:pointer;font-size:11px;font-weight:600;font-family:'Inter',sans-serif;transition:all .2s;white-space:nowrap;}
+.api-save-btn:hover{background:rgba(126,184,164,.2);}
+.api-status-row{display:flex;align-items:center;gap:8px;font-size:11px;}
+.api-status-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.api-status-dot.ok{background:var(--green);}
+.api-status-dot.none{background:var(--muted);}
+.api-status-dot.err{background:var(--rose);}
+.api-key-toggle{background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;padding:0 4px;}
+
+/* ─── CALCULATOR ─── */
+.calc-display{background:rgba(0,0,0,.3);border-radius:11px;padding:13px 16px;text-align:right;margin-bottom:10px;border:1px solid var(--border);}
+.calc-expr{font-size:11px;color:var(--muted);min-height:15px;word-break:break-all;}
+.calc-val{font-family:'JetBrains Mono',monospace;font-size:28px;color:var(--text);margin-top:2px;word-break:break-all;}
+.calc-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
+.cbtn{padding:10px 4px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:600;border:none;transition:all .15s;font-family:'Inter',sans-serif;}
+.cbtn:hover{filter:brightness(1.25);}
+.cbtn:active{transform:scale(.95);}
+.cnum{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--border);}
+.cop{background:rgba(232,168,124,.09);color:var(--accent3);border:1px solid rgba(232,168,124,.18);}
+.ceq{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#1a1410;font-weight:700;}
+.cclr{background:rgba(196,121,106,.09);color:var(--rose);border:1px solid rgba(196,121,106,.18);}
+.csci{background:rgba(155,142,196,.09);color:var(--lavender);border:1px solid rgba(155,142,196,.18);font-size:11px;}
+.tabs{display:flex;gap:3px;margin-bottom:12px;background:rgba(0,0,0,.2);border-radius:8px;padding:3px;}
+.tab{flex:1;padding:6px;text-align:center;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;color:var(--muted);transition:all .2s;letter-spacing:.5px;}
+.tab.active{background:rgba(232,168,124,.1);color:var(--accent3);border:1px solid rgba(232,168,124,.2);}
+
+/* ─── BAR CHART ─── */
+.bar-chart{display:flex;align-items:flex-end;gap:7px;height:80px;padding-top:10px;}
+.bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.bar{width:100%;border-radius:4px 4px 0 0;min-height:3px;transition:height .5s ease;}
+.bar-lbl{font-size:9px;color:var(--muted);}
+.bar-val{font-size:8px;color:var(--accent);font-family:'JetBrains Mono',monospace;}
+
+/* ─── NODE CANVAS ─── */
+.canvas-wrap{position:relative;height:230px;background:rgba(0,0,0,.2);border-radius:11px;overflow:hidden;}
+#nc{width:100%;height:100%;}
+.node-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);}
+.leg-dot{width:8px;height:8px;border-radius:50%;}
+
+/* ─── DNA BARS ─── */
+.dna-bar-wrap{display:flex;flex-direction:column;gap:10px;}
+.dna-row{display:flex;align-items:center;gap:10px;}
+.dna-lbl{font-size:12px;font-weight:500;width:110px;flex-shrink:0;color:var(--text2);}
+.dna-bg{flex:1;height:7px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden;}
+.dna-fill{height:100%;border-radius:4px;}
+.dna-val{font-size:11px;font-family:'JetBrains Mono',monospace;width:35px;text-align:right;}
+
+/* ─── FOCUS OVERLAY ─── */
+.focus-ov{position:fixed;inset:0;background:rgba(26,20,16,.96);z-index:999;display:none;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(20px);}
+.focus-ov.active{display:flex;}
+.focus-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--accent3);margin-bottom:6px;letter-spacing:3px;}
+.focus-sub{font-size:13px;color:var(--muted);margin-bottom:30px;letter-spacing:1px;}
+.focus-timer{font-family:'JetBrains Mono',monospace;font-size:72px;font-weight:700;color:var(--text);text-shadow:0 0 40px rgba(232,168,124,.2);margin-bottom:6px;}
+.focus-phase{font-size:12px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;margin-bottom:30px;}
+.focus-prog{width:360px;height:3px;background:rgba(255,255,255,.07);border-radius:2px;margin-bottom:30px;overflow:hidden;}
+.focus-prog-fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--gold));border-radius:2px;width:0%;transition:width 1s linear;}
+.focus-ctrls{display:flex;gap:12px;}
+.fbtn{padding:11px 28px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:1px;font-family:'Inter',sans-serif;border:none;transition:all .2s;}
+.fbtn:hover{transform:scale(1.04);}
+.fbtn.pause{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#1a1410;}
+.fbtn.end{background:rgba(255,255,255,.06);color:var(--muted);border:1px solid var(--border);}
+.focus-tip{max-width:380px;text-align:center;font-size:12px;color:var(--muted);line-height:1.7;margin-top:26px;font-style:italic;}
+
+/* ─── MODAL ─── */
+.modal-ov{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:200;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px);}
+.modal-ov.active{display:flex;}
+.modal{background:var(--panel2);border:1px solid var(--border2);border-radius:16px;padding:26px;width:440px;max-width:95vw;max-height:85vh;overflow-y:auto;}
+.modal h2{font-family:'Playfair Display',serif;font-size:16px;color:var(--text);margin-bottom:18px;}
+.form-group{margin-bottom:13px;}
+.form-group label{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;font-weight:500;}
+.form-group input,.form-group select,.form-group textarea{width:100%;background:rgba(255,255,255,.04);border:1.5px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text);font-family:'Inter',sans-serif;font-size:13px;outline:none;transition:border-color .2s;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:rgba(232,168,124,.4);}
+.form-group select option{background:var(--panel);}
+.form-group textarea{resize:vertical;min-height:70px;}
+.modal-btns{display:flex;gap:9px;margin-top:18px;}
+.mbtn-primary{flex:1;padding:10px;background:linear-gradient(135deg,var(--accent2),var(--accent));border:none;border-radius:9px;color:#1a1410;cursor:pointer;font-weight:700;font-size:13px;font-family:'Inter',sans-serif;}
+.mbtn-sec{flex:1;padding:10px;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:9px;color:var(--muted);cursor:pointer;font-size:13px;font-family:'Inter',sans-serif;}
+.mbtn-primary:hover{filter:brightness(1.1);}
+.mbtn-sec:hover{border-color:var(--rose);color:var(--rose);}
+.close-btn{float:right;background:none;border:none;color:var(--muted);font-size:17px;cursor:pointer;}
+.close-btn:hover{color:var(--rose);}
+
+/* ─── TOAST ─── */
+.toast-wrap{position:fixed;bottom:22px;right:22px;z-index:500;display:flex;flex-direction:column;gap:8px;}
+.toast{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:11px 16px;font-size:13px;min-width:220px;animation:slideIn .3s ease;display:flex;align-items:center;gap:8px;}
+.toast.success{border-color:rgba(137,184,154,.35);}
+.toast.error{border-color:rgba(196,121,106,.35);}
+.toast.info{border-color:rgba(232,168,124,.25);}
+@keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+
+/* ─── QUIZ GAME ─── */
+.quiz-q{font-size:15px;font-weight:500;color:var(--text);margin-bottom:16px;line-height:1.55;}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{padding:11px 14px;border-radius:9px;background:rgba(255,255,255,.03);border:1px solid var(--border);cursor:pointer;font-size:13px;transition:all .2s;color:var(--text2);}
+.quiz-opt:hover:not(.answered){border-color:rgba(232,168,124,.35);background:rgba(232,168,124,.05);}
+.quiz-opt.correct{border-color:var(--green);background:rgba(137,184,154,.1);color:var(--green);}
+.quiz-opt.wrong{border-color:var(--rose);background:rgba(196,121,106,.08);color:var(--rose);}
+.quiz-result{margin-top:12px;padding:10px 14px;border-radius:9px;font-size:13px;display:none;}
+.quiz-result.show{display:block;}
+.quiz-result.ok{background:rgba(137,184,154,.08);border:1px solid rgba(137,184,154,.25);color:var(--green);}
+.quiz-result.fail{background:rgba(196,121,106,.08);border:1px solid rgba(196,121,106,.25);color:var(--rose);}
+
+/* ─── METHODS ─── */
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.method-card{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:11px;padding:14px;text-align:center;cursor:pointer;transition:all .25s;}
+.method-card:hover{transform:translateY(-2px);border-color:var(--border2);background:rgba(232,168,124,.03);}
+.method-card.active-m{border-color:rgba(232,168,124,.35);background:rgba(232,168,124,.06);}
+.mico{font-size:22px;margin-bottom:6px;}
+.mname{font-size:12px;font-weight:600;color:var(--text);margin-bottom:3px;}
+.mdesc{font-size:10px;color:var(--muted);line-height:1.45;}
+
+/* ─── HINDSIGHT INTEGRATION ─── */
+.hindsight-panel{background:linear-gradient(135deg,rgba(126,184,164,.06),rgba(155,142,196,.04));border:1px solid rgba(126,184,164,.2);border-radius:13px;padding:18px;margin-bottom:16px;}
+.hindsight-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.hindsight-brand{display:flex;align-items:center;gap:10px;}
+.hindsight-logo{width:32px;height:32px;background:linear-gradient(135deg,var(--teal),var(--lavender));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.hindsight-title{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--teal2);}
+.hindsight-sub{font-size:10px;color:var(--muted);margin-top:1px;}
+.hindsight-tag{font-size:9px;background:rgba(126,184,164,.12);border:1px solid rgba(126,184,164,.2);color:var(--teal);padding:3px 9px;border-radius:20px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;}
+.hindsight-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.h-metric{background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:9px;padding:11px;text-align:center;}
+.h-metric-val{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--teal2);}
+.h-metric-lbl{font-size:9px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.5px;}
+.hindsight-insight{background:rgba(0,0,0,.2);border-radius:9px;padding:11px;border:1px solid var(--border);}
+.hindsight-insight p{font-size:12px;color:var(--text2);line-height:1.65;}
+.hindsight-insight b{color:var(--teal2);}
+.hindsight-cta{display:flex;gap:8px;margin-top:12px;}
+.h-btn{flex:1;padding:8px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;text-align:center;}
+.h-btn.primary{background:rgba(126,184,164,.12);border:1px solid rgba(126,184,164,.25);color:var(--teal2);}
+.h-btn.secondary{background:rgba(255,255,255,.03);border:1px solid var(--border);color:var(--muted);}
+.h-btn:hover{filter:brightness(1.2);}
+.hindsight-timeline{display:flex;flex-direction:column;gap:8px;}
+.h-tl-item{display:flex;gap:10px;align-items:flex-start;padding:9px;background:rgba(0,0,0,.15);border-radius:8px;border:1px solid var(--border);}
+.h-tl-dot{width:7px;height:7px;border-radius:50%;margin-top:4px;flex-shrink:0;}
+.h-tl-content h4{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.h-tl-content p{font-size:10px;color:var(--muted);}
+.h-tl-date{font-size:9px;color:var(--muted2);font-family:'JetBrains Mono',monospace;margin-left:auto;white-space:nowrap;}
+
+@media(max-width:900px){
+  .sidebar{width:56px;}
+  .logo h1 .word,.logo p,.logo-hint,.logo-powered,.player-card,.nav-item span:not(.nav-icon),.nav-label,.nav-badge,.streak-bar span:not(:first-child){display:none;}
+  .main{margin-left:56px;}
+  .stats-row{grid-template-columns:1fr 1fr;}
+  .grid2{grid-template-columns:1fr;}
+  .method-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ ONBOARDING SCREEN ═══ -->
+<div class="onboard-ov" id="onboardOv">
+  <div class="onboard-card">
+    <div class="onboard-logo">Study<span>Forge</span></div>
+    <div style="margin:0 auto 20px;" >
+      <div class="onboard-badge">✦ Powered by Hindsight · Vectorise</div>
+    </div>
+    <h2>Welcome, Scholar 📚</h2>
+    <p>Let's personalise your study space. You can change these anytime from your profile.</p>
+    <input class="onboard-input" id="ob_name" placeholder="Your full name..." maxlength="40" style="margin-bottom:12px;">
+    <div class="onboard-row">
+      <select class="onboard-select" id="ob_major" style="margin-bottom:0;">
+        <option value="CS">Computer Science</option>
+        <option value="ECE">Electronics (ECE)</option>
+        <option value="Biotech">Biotechnology</option>
+        <option value="Mech">Mechanical</option>
+        <option value="Civil">Civil</option>
+        <option value="Med">Medicine</option>
+        <option value="MBA">MBA</option>
+        <option value="Physics">Physics</option>
+        <option value="Maths">Mathematics</option>
+        <option value="Other">Other</option>
+      </select>
+      <select class="onboard-select" id="ob_year" style="margin-bottom:0;">
+        <option>1st Year</option>
+        <option>2nd Year</option>
+        <option selected>3rd Year</option>
+        <option>4th Year</option>
+        <option>Postgrad</option>
+      </select>
+    </div>
+    <button class="onboard-btn" onclick="completeOnboard()">Start Studying →</button>
+    <p style="font-size:10px;color:var(--muted2);margin-top:14px;margin-bottom:0;">Your data stays on your device. No account needed.</p>
+  </div>
+</div>
+
+<!-- ═══ APP ═══ -->
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-top">
+      <div class="logo-icon">📖</div>
+      <h1>STUDY<span class="word">FORGE</span></h1>
+    </div>
+    <div class="logo-hint">Level Up Your Mind</div>
+    <div class="logo-powered">
+      <span>✦ Powered by</span>
+      <b>Hindsight · Vectorise</b>
+    </div>
+  </div>
+  <div class="player-card">
+    <div class="player-top">
+      <div class="avatar" onclick="openModal('profileModal')" id="avatarEl">S</div>
+      <div class="player-info">
+        <h3 id="playerName">Scholar</h3>
+        <p id="playerMajor">CS — 3rd Year</p>
+      </div>
+    </div>
+    <div class="level-badge">⭐ <span id="playerLevel">LVL 1</span> — <span id="playerTitle">NOVICE</span></div>
+    <div class="xp-bar-wrap">
+      <div class="xp-label"><span style="color:var(--muted)">XP Progress</span><span id="xpLabel">0 / 500</span></div>
+      <div class="xp-bar"><div class="xp-fill" id="xpBar"></div></div>
+    </div>
+  </div>
+  <div class="streak-bar">🔥 <span>Streak: <b id="streakDays">0</b> days</span></div>
+  <nav class="nav-section">
+    <div class="nav-label">Main</div>
+    <div class="nav-item active" onclick="showPage('dashboard',this)"><span class="nav-icon">🏠</span><span>Dashboard</span></div>
+    <div class="nav-item" onclick="showPage('hindsight',this)"><span class="nav-icon">🔮</span><span>Hindsight</span></div>
+    <div class="nav-item" onclick="showPage('study',this)"><span class="nav-icon">📚</span><span>Study Hub</span></div>
+    <div class="nav-item" onclick="showPage('flashcards',this)"><span class="nav-icon">⚡</span><span>Flashpoints</span><span class="nav-badge" id="fcBadge">0</span></div>
+    <div class="nav-label">Tools</div>
+    <div class="nav-item" onclick="showPage('pomodoro',this)"><span class="nav-icon">⏱</span><span>Focus Timer</span></div>
+    <div class="nav-item" onclick="showPage('calculator',this)"><span class="nav-icon">🧮</span><span>Calculator</span></div>
+    <div class="nav-item" onclick="showPage('chatbot',this)"><span class="nav-icon">🤖</span><span>AI Companion</span></div>
+    <div class="nav-label">Insights</div>
+    <div class="nav-item" onclick="showPage('analytics',this)"><span class="nav-icon">📊</span><span>Analytics</span></div>
+    <div class="nav-item" onclick="showPage('nodes',this)"><span class="nav-icon">🌐</span><span>Peer Network</span></div>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <h2 id="pageTitle">Dashboard</h2>
+      <p id="pageSubtitle">Good to see you — let's make today count ☕</p>
+    </div>
+    <div class="topbar-right">
+      <button class="hint-btn" onclick="showPage('hindsight',document.querySelector('.nav-item[onclick*=hindsight]'))">✦ Hindsight</button>
+      <div class="clock" id="clockEl">00:00:00</div>
+    </div>
+  </div>
+
+  <!-- ══ DASHBOARD ══ -->
+  <div class="page active" id="page-dashboard">
+    <div class="stats-row">
+      <div class="stat-card s1"><div class="stat-icon">⏱</div><div class="stat-val" id="todayTime">0h 0m</div><div class="stat-label">Today's Study Time</div><div class="stat-delta" id="todayDelta">Keep going!</div></div>
+      <div class="stat-card s2"><div class="stat-icon">📈</div><div class="stat-val" id="overallComp">0%</div><div class="stat-label">Syllabus Done</div><div class="stat-delta">Across all subjects</div></div>
+      <div class="stat-card s3"><div class="stat-icon">🎯</div><div class="stat-val" id="flashDone">0</div><div class="stat-label">Cards Mastered</div><div class="stat-delta">Flashpoints done</div></div>
+      <div class="stat-card s4"><div class="stat-icon">🔥</div><div class="stat-val" id="streakStatD">0</div><div class="stat-label">Day Streak</div><div class="stat-delta">Keep the fire alive</div></div>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <div class="ph"><div class="pt">⏱ Time Per Subject</div><div class="pa" onclick="openModal('addSubjModal')">+ Add Subject</div></div>
+        <div class="sub-bars" id="subBars"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="pt">⏳ Quick Pomodoro</div><div class="pa" onclick="showPage('pomodoro',null)">Full Mode →</div></div>
+        <div class="pomo-wrap">
+          <div class="pomo-ring">
+            <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="56"/><circle class="prog" id="miniRing" cx="60" cy="60" r="56"/></svg>
+            <div class="pomo-time" id="miniTime">25:00</div>
+            <div class="pomo-phase-lbl" id="miniPhase">FOCUS</div>
+          </div>
+          <div class="pomo-btns">
+            <button class="pbtn primary" id="miniBtnStart" onclick="toggleMiniPomo()">▶ Start</button>
+            <button class="pbtn secondary" onclick="resetMiniPomo()">↺ Reset</button>
+            <button class="pbtn secondary" onclick="openFocusMode()">⤢ Zen</button>
+          </div>
+          <div class="pomo-dots" id="miniDots"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="pt">📊 Syllabus Completion</div><div class="pa" onclick="openModal('addCompModal')">Update</div></div>
+        <div class="comp-list" id="compList"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="pt">📅 Today's Plan</div><div class="pa" onclick="openModal('addTaskModal')">+ Add Task</div></div>
+        <div class="timeline" id="planTimeline"></div>
+      </div>
+      <div class="panel span2">
+        <div class="ph"><div class="pt">🎵 Focus Music — Science Backed</div></div>
+        <div id="musicList" style="display:grid;grid-template-columns:1fr 1fr;gap:9px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ HINDSIGHT PAGE ══ -->
+  <div class="page" id="page-hindsight">
+    <div class="hindsight-panel">
+      <div class="hindsight-header">
+        <div class="hindsight-brand">
+          <div class="hindsight-logo">🔮</div>
+          <div>
+            <div class="hindsight-title">Hindsight · Vectorise</div>
+            <div class="hindsight-sub">Reflective learning intelligence</div>
+          </div>
+        </div>
+        <div class="hindsight-tag">Connected</div>
+      </div>
+      <div class="hindsight-metrics" id="hindsightMetrics">
+        <div class="h-metric"><div class="h-metric-val" id="hm1">—</div><div class="h-metric-lbl">Retention Score</div></div>
+        <div class="h-metric"><div class="h-metric-val" id="hm2">—</div><div class="h-metric-lbl">Review Cycles</div></div>
+        <div class="h-metric"><div class="h-metric-val" id="hm3">—</div><div class="h-metric-lbl">Hindsight Acc.</div></div>
+      </div>
+      <div class="hindsight-insight" id="hindsightInsight">
+        <p>🔮 <b>Hindsight Insight:</b> Loading your reflective learning data…</p>
+      </div>
+      <div class="hindsight-cta">
+        <div class="h-btn primary" onclick="runHindsightReview()">▶ Run Reflection Review</div>
+        <div class="h-btn secondary" onclick="toast('Hindsight export coming soon!','info')">⬇ Export Report</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <div class="ph"><div class="pt">📜 Reflection Timeline</div><div class="pa" onclick="addHindsightEntry()">+ Log Entry</div></div>
+        <div class="hindsight-timeline" id="hindsightTimeline"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="pt">📊 Spaced Repetition Map</div></div>
+        <div style="display:flex;flex-direction:column;gap:9px;" id="spacedRepMap"></div>
+        <div style="margin-top:14px;background:rgba(126,184,164,.05);border:1px solid rgba(126,184,164,.15);border-radius:9px;padding:12px;">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:500;">NEXT REVIEW SCHEDULE</div>
+          <div id="nextReviewList" style="display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ STUDY HUB ══ -->
+  <div class="page" id="page-study">
+    <div class="grid2">
+      <div class="panel">
+        <div class="ph"><div class="pt">📘 Study Methods</div></div>
+        <div class="method-grid" id="methodGrid"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="pt">📝 Quiz History</div><div class="pa" onclick="openModal('quizModal')">Take Quiz</div></div>
+        <div class="quiz-list" id="quizList"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="pt">⚠️ Mistake Tracker</div><div class="pa" onclick="openModal('addMistakeModal')">+ Log</div></div>
+        <div class="mistake-list" id="mistakeList"></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="pt">📅 Weekly Schedule</div></div>
+        <div class="sched-grid" id="schedGrid"></div>
+        <div id="aiInsight" style="background:rgba(126,184,164,.05);border:1px solid rgba(126,184,164,.15);border-radius:9px;padding:11px;font-size:12px;color:var(--muted);"></div>
+      </div>
+      <div class="panel span2">
+        <div class="ph"><div class="pt">⚔ Study Challenges</div><div class="pa" onclick="openModal('addChallengeModal')">+ New</div></div>
+        <div class="ch-list" id="challengeList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ FLASHCARDS ══ -->
+  <div class="page" id="page-flashcards">
+    <div class="grid2">
+      <div class="panel">
+        <div class="ph"><div class="pt">⚡ Flashpoints</div><div class="pa" onclick="openModal('addFlashModal')">+ Add Card</div></div>
+        <div class="fc-wrap">
+          <div class="flashcard" id="flashcard" onclick="flipCard()">
+            <div class="card-face cf"><div class="card-lbl" id="cardSubject">Subject</div><div class="card-txt" id="cardQ">Add your first flashcard →</div><div class="card-hint">👆 Tap to reveal answer</div></div>
+            <div class="card-face cb"><div class="card-lbl">Answer</div><div class="card-txt" id="cardA">—</div></div>
+          </div>
+          <div class="fc-nav">
+            <button class="fb again" onclick="nextCard('again')">✗ Again</button>
+            <div style="font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;" id="flashProg">0/0</div>
+            <button class="fb know" onclick="nextCard('know')">✓ Got It</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="pt">📊 Card Stats</div></div>
+        <div style="display:flex;gap:10px;margin-bottom:14px;">
+          <div style="flex:1;background:rgba(137,184,154,.07);border:1px solid rgba(137,184,154,.2);border-radius:9px;padding:10px;text-align:center;"><div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--green);font-weight:700" id="fcKnown">0</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">KNOWN</div></div>
+          <div style="flex:1;background:rgba(196,121,106,.07);border:1px solid rgba(196,121,106,.2);border-radius:9px;padding:10px;text-align:center;"><div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--rose);font-weight:700" id="fcReview">0</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">REVIEW</div></div>
+          <div style="flex:1;background:rgba(232,168,124,.07);border:1px solid rgba(232,168,124,.2);border-radius:9px;padding:10px;text-align:center;"><div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--accent);font-weight:700" id="fcTotal">0</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">TOTAL</div></div>
+        </div>
+        <div id="fcCardList" style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ POMODORO ══ -->
+  <div class="page" id="page-pomodoro">
+    <div class="grid2">
+      <div class="panel" style="text-align:center;">
+        <div class="ph"><div class="pt">⏱ Focus Timer</div></div>
+        <div style="padding:10px 0;">
+          <div class="pomo-ring" style="width:180px;height:180px;margin:0 auto 16px;">
+            <svg viewBox="0 0 120 120"><circle class="track" cx="60" cy="60" r="56"/><circle class="prog" id="mainRing" cx="60" cy="60" r="56"/></svg>
+            <div class="pomo-time" id="mainTime" style="font-size:32px;">25:00</div>
+            <div class="pomo-phase-lbl" id="mainPhase">FOCUS SESSION</div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;">Session Subject</label>
+            <select id="pomoSubjectSel" style="background:rgba(255,255,255,.04);border:1.5px solid var(--border);border-radius:8px;padding:7px 11px;color:var(--text);font-family:'Inter',sans-serif;font-size:12px;outline:none;width:200px;">
+              <option>General Study</option>
+            </select>
+          </div>
+          <div class="pomo-btns" style="justify-content:center;margin-bottom:14px;">
+            <button class="pbtn primary" id="mainBtnStart" onclick="toggleMainPomo()">▶ Start</button>
+            <button class="pbtn secondary" onclick="resetMainPomo()">↺ Reset</button>
+            <button class="pbtn secondary" onclick="openFocusMode()">⤢ Zen Mode</button>
+          </div>
+          <div class="pomo-dots" id="mainDots" style="justify-content:center;"></div>
+          <p style="font-size:11px;color:var(--muted);margin-top:10px;">Session <span id="mainSessionNum">1</span> of 4 · Long break after 4</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="pt">🎵 Focus Music</div></div>
+        <div id="pomusicList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ CALCULATOR ══ -->
+  <div class="page" id="page-calculator">
+    <div style="max-width:380px;margin:0 auto;">
+      <div class="panel">
+        <div class="ph"><div class="pt">🧮 Smart Calculator</div></div>
+        <div class="tabs">
+          <div class="tab active" onclick="setCalcMode('basic',this)">Basic</div>
+          <div class="tab" onclick="setCalcMode('sci',this)">Scientific</div>
+        </div>
+        <div class="calc-display">
+          <div class="calc-expr" id="calcExpr"></div>
+          <div class="calc-val" id="calcVal">0</div>
+        </div>
+        <div class="calc-btns" id="calcBtns"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ AI COMPANION ══ -->
+  <div class="page" id="page-chatbot">
+    <div style="max-width:720px;margin:0 auto;">
+      <!-- API Settings -->
+      <div class="api-section">
+        <div class="api-section-title">
+          🔑 Claude AI — API Configuration
+        </div>
+        <p>Connect your Claude API key to enable real AI responses. Your key is stored locally and never leaves your device. Get a key at <b style="color:var(--teal2)">console.anthropic.com</b></p>
+        <div class="api-key-row">
+          <input class="api-key-input" id="apiKeyInput" type="password" placeholder="sk-ant-api03-... (paste your Anthropic API key)">
+          <button class="api-key-toggle" onclick="toggleApiKeyVis()">👁</button>
+          <button class="api-save-btn" onclick="saveApiKey()">Save Key</button>
+        </div>
+        <div class="api-status-row">
+          <div class="api-status-dot" id="apiStatusDot" style="background:var(--muted)"></div>
+          <span id="apiStatusText" style="color:var(--muted);">No API key set — using built-in responses</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="ph">
+          <div class="pt">🤖 AI Study Companion</div>
+          <div style="display:flex;align-items:center;gap:7px;font-size:11px;">
+            <div style="width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;"></div>
+            <span style="color:var(--green);">Online</span>
+          </div>
+        </div>
+        <div class="ai-status" id="aiStatusBar">
+          <div class="api-status-dot none" id="aiModelDot"></div>
+          <div class="ai-model-badge">Model: <span id="aiModelLabel">Built-in (offline)</span></div>
+        </div>
+        <div class="chatbox" id="chatbox"></div>
+        <div class="chat-row">
+          <input class="chat-inp" id="chatInp" placeholder="Ask me anything — concepts, quiz me, revision plan..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button class="chat-send" onclick="sendChat()">Send ✦</button>
+        </div>
+        <div class="chat-chips">
+          <div class="chip" onclick="quickChat('Quiz me on my weakest subject')">Quiz me 🎯</div>
+          <div class="chip" onclick="quickChat('Build me a revision plan for this week')">Revision plan</div>
+          <div class="chip" onclick="quickChat('Explain Dynamic Programming simply')">Explain DP</div>
+          <div class="chip" onclick="quickChat('What are my weakest topics?')">Weak topics</div>
+          <div class="chip" onclick="quickChat('Best study method for exams?')">Study tips</div>
+          <div class="chip" onclick="quickChat('Motivate me to study right now')">Motivate me 🔥</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ ANALYTICS ══ -->
+  <div class="page" id="page-analytics">
+    <div class="stats-row">
+      <div class="stat-card s1"><div class="stat-icon">⏱</div><div class="stat-val" id="weekTotal">0h 0m</div><div class="stat-label">This Week</div><div class="stat-delta">Total study time</div></div>
+      <div class="stat-card s2"><div class="stat-icon">📈</div><div class="stat-val" id="avgScore">—</div><div class="stat-label">Avg Quiz Score</div><div class="stat-delta">Past quizzes</div></div>
+      <div class="stat-card s3"><div class="stat-icon">🔥</div><div class="stat-val" id="streakStat">0</div><div class="stat-label">Day Streak</div><div class="stat-delta">Keep it going!</div></div>
+      <div class="stat-card s4"><div class="stat-icon">⚡</div><div class="stat-val" id="fcPerDay">0</div><div class="stat-label">Cards Mastered</div><div class="stat-delta">Total known</div></div>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <div class="ph"><div class="pt">📊 Weekly Study Time</div></div>
+        <div class="bar-chart" id="weeklyBarChart"></div>
+        <div style="margin-top:14px;">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:500;">Time per section today</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;" id="sectionTimeGrid"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ph"><div class="pt">🧬 Study DNA</div></div>
+        <div id="studyDNABox" style="background:rgba(232,168,124,.04);border:1px solid rgba(232,168,124,.15);border-radius:9px;padding:13px;margin-bottom:12px;">
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Your learning profile</div>
+          <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px;" id="dnaPersonality">🎯 Analytical Grinder</div>
+          <div style="font-size:11px;color:var(--muted);line-height:1.65;" id="dnaInsight">Loading your study DNA...</div>
+        </div>
+        <div class="dna-bar-wrap">
+          <div class="dna-row"><div class="dna-lbl">Consistency</div><div class="dna-bg"><div class="dna-fill" style="width:0%;background:linear-gradient(90deg,var(--teal),var(--teal2));" id="dna1"></div></div><div class="dna-val" style="color:var(--teal)" id="dna1v">0%</div></div>
+          <div class="dna-row"><div class="dna-lbl">Focus Depth</div><div class="dna-bg"><div class="dna-fill" style="width:0%;background:linear-gradient(90deg,var(--accent2),var(--accent));" id="dna2"></div></div><div class="dna-val" style="color:var(--accent)" id="dna2v">0%</div></div>
+          <div class="dna-row"><div class="dna-lbl">Retention</div><div class="dna-bg"><div class="dna-fill" style="width:0%;background:linear-gradient(90deg,var(--green),var(--teal2));" id="dna3"></div></div><div class="dna-val" style="color:var(--green)" id="dna3v">0%</div></div>
+          <div class="dna-row"><div class="dna-lbl">Speed</div><div class="dna-bg"><div class="dna-fill" style="width:0%;background:linear-gradient(90deg,var(--gold),var(--gold2));" id="dna4"></div></div><div class="dna-val" style="color:var(--gold)" id="dna4v">0%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ NODES ══ -->
+  <div class="page" id="page-nodes">
+    <div class="panel" style="margin-bottom:16px;">
+      <div class="ph"><div class="pt">🌐 Peer Network</div><div class="pa" onclick="openModal('addNodeModal')">+ Connect</div></div>
+      <div class="canvas-wrap"><canvas id="nc"></canvas></div>
+      <div class="node-legend">
+        <div class="leg-item"><div class="leg-dot" style="background:var(--cs)"></div>CS</div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--ece)"></div>ECE</div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--bio)"></div>Biotech</div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--mech)"></div>Mech</div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--civil)"></div>Civil</div>
+        <div class="leg-item"><div class="leg-dot" style="background:var(--med)"></div>Med</div>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<!-- FOCUS OVERLAY -->
+<div class="focus-ov" id="focusOv">
+  <div class="focus-title">ZEN MODE</div>
+  <div class="focus-sub" id="focusSub">Deep Work Session</div>
+  <div class="focus-timer" id="focusTimer">25:00</div>
+  <div class="focus-phase" id="focusPhaseEl">FOCUS SESSION</div>
+  <div class="focus-prog"><div class="focus-prog-fill" id="focusProgFill"></div></div>
+  <div class="focus-ctrls">
+    <button class="fbtn pause" id="focusPauseBtn" onclick="toggleFocusPause()">⏸ Pause</button>
+    <button class="fbtn end" onclick="closeFocusMode()">✕ Exit</button>
+  </div>
+  <div class="focus-tip">☕ Science tip: Every interruption costs ~23 minutes of focus recovery. Stay in the flow — your future self will thank you.</div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-ov" id="profileModal">
+  <div class="modal">
+    <h2>👤 Edit Profile <button class="close-btn" onclick="closeModal('profileModal')">✕</button></h2>
+    <div class="form-group"><label>Your Name</label><input id="pName" placeholder="Your name"></div>
+    <div class="form-group"><label>Major / Branch</label>
+      <select id="pMajor"><option>CS</option><option>ECE</option><option>Biotech</option><option>Mech</option><option>Civil</option><option>Med</option><option>MBA</option><option>Physics</option><option>Maths</option><option>Other</option></select></div>
+    <div class="form-group"><label>Year</label><select id="pYear"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>Postgrad</option></select></div>
+    <div class="modal-btns"><button class="mbtn-primary" onclick="saveProfile()">Save Profile</button><button class="mbtn-sec" onclick="closeModal('profileModal')">Cancel</button></div>
+  </div>
+</div>
+
+<div class="modal-ov" id="addSubjModal">
+  <div class="modal">
+    <h2>📚 Add Subject <button class="close-btn" onclick="closeModal('addSubjModal')">✕</button></h2>
+    <div class="form-group"><label>Subject Name</label><input id="newSubjName" placeholder="e.g. Data Structures"></div>
+    <div class="form-group"><label>Daily Study Time (minutes)</label><input id="newSubjTime" type="number" placeholder="60" min="1" max="480"></div>
+    <div class="form-group"><label>Completion % (syllabus done)</label><input id="newSubjComp" type="number" placeholder="50" min="0" max="100"></div>
+    <div class="form-group"><label>Colour</label>
+      <select id="newSubjColor"><option value="var(--cs)">Teal (CS)</option><option value="var(--ece)">Amber (ECE)</option><option value="var(--bio)">Sage (Bio)</option><option value="var(--mech)">Gold (Mech)</option><option value="var(--civil)">Rose (Civil)</option><option value="var(--med)">Lavender (Med)</option></select></div>
+    <div class="modal-btns"><button class="mbtn-primary" onclick="addSubject()">Add Subject</button><button class="mbtn-sec" onclick="closeModal('addSubjModal')">Cancel</button></div>
+  </div>
+</div>
+
+<div class="modal-ov" id="addCompModal">
+  <div class="modal">
+    <h2>📊 Update Completion <button class="close-btn" onclick="closeModal('addCompModal')">✕</button></h2>
+    <div id="compUpdateList" style="display:flex;flex-direction:column;gap:10px;"></div>
+    <div class="modal-btns"><button class="mbtn-primary" onclick="saveCompletions()">Save</button><button class="mbtn-sec" onclick="closeModal('addCompModal')">Cancel</button></div>
+  </div>
+</div>
+
+<div class="modal-ov" id="addTaskModal">
+  <div class="modal">
+    <h2>📅 Add Task <button class="close-btn" onclick="closeModal('addTaskModal')">✕</button></h2>
+    <div class="form-group"><label>Task Name</label><input id="taskName" placeholder="e.g. Study Trees & Graphs"></div>
+    <div class="form-group"><label>Subject</label><input id="taskSubj" placeholder="e.g. Data Structures"></div>
+    <div class="form-group"><label>Time Slot</label><input id="taskTime" placeholder="e.g. 9:00 AM – 11:00 AM"></div>
+    <div class="form-group"><label>Notes</label><textarea id="taskDetail" placeholder="What specifically to cover..."></textarea></div>
+    <div class="modal-btns"><button class="mbtn-primary" onclick="addTask()">Add Task</button><button class="mbtn-sec" onclick="closeModal('addTaskModal')">Cancel</button></div>
+  </div>
+</div>
+
+<div class="modal-ov" id="addFlashModal">
+  <div class="modal">
+    <h2>⚡ Add Flashcard <button class="close-btn" onclick="closeModal('addFlashModal')">✕</button></h2>
+    <div class="form-group"><label>Subject</label><input id="fcSubj" placeholder="e.g. Data Structures"></div>
+    <div class="form-group"><label>Question (front)</label><textarea id="fcQ" placeholder="The question..."></textarea></div>
+    <div class="form-group"><label>Answer (back)</label><textarea id="fcA" placeholder="The answer..."></textarea></div>
+    <div class="modal-btns"><button class="mbtn-primary" onclick="addFlashcard()">Add Card</button><button class="mbtn-sec" onclick="closeModal('addFlashModal')">Cancel</button></div>
+  </div>
+</div>
+
+<div class="modal-ov" id="addMistakeModal">
+  <div class="modal">
+    <h2>⚠️ Log Mistake <button class="close-btn" onclick="closeModal('addMistakeModal')">✕</button></h2>
+    <div class="form-group"><label>Topic</label><input id="mkTopic" placeholder="e.g. DP – Memoization"></div>
+    <div class="form-group"><label>What went wrong?</label><textarea id="mkDesc" placeholder="Describe the mistake..."></textarea></div>
+    <div class="modal-btns"><button class="mbtn-primary" onclick="addMistake()">Log Mistake</button><button class="mbtn-sec" onclick="closeModal('addMistakeModal')">Cancel</button></div>
+  </div>
+</div>
+
+<div class="modal-ov" id="addNodeModal">
+  <div class="modal">
+    <h2>🌐 Add Peer <button class="close-btn" onclick="closeModal('addNodeModal')">✕</button></h2>
+    <div class="form-group"><label>Peer Name</label><input id="nodeName" placeholder="e.g. Priya Sharma"></div>
+    <div class="form-group"><label>Major</label>
+      <select id="nodeMajor"><option>CS</option><option>ECE</option><option>Biotech</option><option>Mech</option><option>Civil</option><option>Med</option></select></div>
+    <div class="modal-btns"><button class="mbtn-primary" onclick="addNode()">Connect</button><button class="mbtn-sec" onclick="closeModal('addNodeModal')">Cancel</button></div>
+  </div>
+</div>
+
+<div class="modal-ov" id="addChallengeModal">
+  <div class="modal">
+    <h2>⚔ Create Challenge <button class="close-btn" onclick="closeModal('addChallengeModal')">✕</button></h2>
+    <div class="form-group"><label>Challenge Name</label><input id="chName" placeholder="e.g. Speed Quiz: Networks"></div>
+    <div class="form-group"><label>Description</label><input id="chDesc" placeholder="e.g. Solve 5 DP problems in 60 mins"></div>
+    <div class="form-group"><label>XP Reward</label><input id="chXP" type="number" placeholder="250" min="50" max="1000"></div>
+    <div class="form-group"><label>Difficulty</label>
+      <select id="chDiff"><option value="easy">Easy</option><option value="med">Medium</option><option value="hard">Hard</option></select></div>
+    <div class="modal-btns"><button class="mbtn-primary" onclick="addChallenge()">Create</button><button class="mbtn-sec" onclick="closeModal('addChallengeModal')">Cancel</button></div>
+  </div>
+</div>
+
+<div class="modal-ov" id="quizModal">
+  <div class="modal" style="width:500px;">
+    <h2>🎯 Quick Quiz <button class="close-btn" onclick="closeModal('quizModal')">✕</button></h2>
+    <div id="quizContent"></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+// ════════════════════════════════
+//  STATE
+// ════════════════════════════════
+let state = JSON.parse(localStorage.getItem('sf_state_v2') || 'null') || {
+  playerName:'Scholar', playerMajor:'CS', playerYear:'3rd Year',
+  xp:0, level:1, streak:0,
+  onboarded:false,
+  subjects:[],
+  tasks:[],
+  flashcards:[],
+  flashKnown:0, flashReview:0,
+  mistakes:[],
+  quizHistory:[],
+  nodes:[],
+  challenges:[{name:'First Pomodoro',desc:'Complete your first focus session',xp:100,diff:'easy',icon:'🍅'},{name:'Add 5 Flashcards',desc:'Build your first flashcard deck',xp:150,diff:'easy',icon:'⚡'},{name:'Study 2 Hours',desc:'Log 120 minutes in one day',xp:300,diff:'med',icon:'📚'}],
+  sectionTime:{Dashboard:0,Flashpoints:0,Pomodoro:0,Chatbot:0},
+  weeklyMins:[0,0,0,0,0,0,0],
+  musicPlaying:null, musicProgress:0,
+  hindsightEntries:[],
+  apiKey:'',
+};
+let currentPage='dashboard';
+let pageStartTime=Date.now();
+let fcIndex=0, fcFlipped=false;
+let calcExpr='', calcMode='basic';
+let pomoState={active:false,time:25*60,phase:'focus',sessions:0,interval:null};
+let focusPaused=false;
+let musicInterval=null, musicPct=0;
+let canvasAnim=null;
+const majorColors={'CS':'var(--cs)','ECE':'var(--ece)','Biotech':'var(--bio)','Mech':'var(--mech)','Civil':'var(--civil)','Med':'var(--med)'};
+
+// ════════════════════════════════
+//  SAVE / LOAD
+// ════════════════════════════════
+function save(){localStorage.setItem('sf_state_v2',JSON.stringify(state));}
+
+// ════════════════════════════════
+//  ONBOARDING
+// ════════════════════════════════
+function completeOnboard(){
+  const name=document.getElementById('ob_name').value.trim();
+  if(!name){toast('Please enter your name 😊','error');return;}
+  state.playerName=name;
+  state.playerMajor=document.getElementById('ob_major').value;
+  state.playerYear=document.getElementById('ob_year').value;
+  state.onboarded=true;
+  save();
+  document.getElementById('onboardOv').classList.add('hidden');
+  renderAll();
+  initChatbot();
+  toast(`Welcome, ${name}! Your study space is ready ☕`,'success');
+}
+function checkOnboard(){
+  if(state.onboarded){document.getElementById('onboardOv').classList.add('hidden');}
+  else{document.getElementById('onboardOv').classList.remove('hidden');}
+}
+
+// ════════════════════════════════
+//  CLOCK
+// ════════════════════════════════
+function updateClock(){
+  document.getElementById('clockEl').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+setInterval(updateClock,1000); updateClock();
+
+// ════════════════════════════════
+//  TOAST
+// ════════════════════════════════
+function toast(msg,type='info'){
+  const w=document.getElementById('toastWrap');
+  const el=document.createElement('div');
+  el.className=`toast ${type}`;
+  const icons={info:'☕',success:'✦',error:'⚠'};
+  el.innerHTML=`<span>${icons[type]||'☕'}</span><span>${msg}</span>`;
+  w.appendChild(el);
+  setTimeout(()=>el.remove(),3500);
+}
+
+// ════════════════════════════════
+//  NAVIGATION
+// ════════════════════════════════
+function showPage(id,el){
+  const elapsed=Math.round((Date.now()-pageStartTime)/60000);
+  if(state.sectionTime[currentPage]!==undefined)state.sectionTime[currentPage]+=elapsed;
+  else state.sectionTime[currentPage]=elapsed;
+  pageStartTime=Date.now();
+  currentPage=id;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(el)el.classList.add('active');
+  const meta={
+    dashboard:['Dashboard','Good to see you — let\'s make today count ☕'],
+    hindsight:['Hindsight · Vectorise','Reflective learning intelligence'],
+    study:['Study Hub','Methods, schedules & progress'],
+    flashcards:['Flashpoints','Smart revision cards'],
+    pomodoro:['Focus Timer','Deep work sessions'],
+    calculator:['Calculator','Smart tools for every level'],
+    chatbot:['AI Companion','Your 24/7 study assistant'],
+    analytics:['Analytics','Track time, performance & growth'],
+    nodes:['Peer Network','Your academic universe'],
+  };
+  if(meta[id]){
+    document.getElementById('pageTitle').textContent=meta[id][0];
+    document.getElementById('pageSubtitle').textContent=meta[id][1];
+  }
+  if(id==='nodes')setTimeout(initCanvas,100);
+  if(id==='hindsight')renderHindsight();
+  if(id==='analytics')updateDNA();
+  renderAll();
+  save();
+}
+
+// ════════════════════════════════
+//  RENDER ALL
+// ════════════════════════════════
+function renderAll(){
+  renderPlayer();
+  renderSubBars();
+  renderCompList();
+  renderTimeline();
+  renderFlashcards();
+  renderMistakes();
+  renderQuizList();
+  renderSchedule();
+  renderChallenges();
+  renderMusicPlayers();
+  renderMethodGrid();
+  renderAnalytics();
+  renderFlashStats();
+  renderDots();
+}
+
+// ════════════════════════════════
+//  PLAYER
+// ════════════════════════════════
+function renderPlayer(){
+  document.getElementById('playerName').textContent=state.playerName;
+  document.getElementById('playerMajor').textContent=state.playerMajor+' — '+state.playerYear;
+  const av=document.getElementById('avatarEl');
+  if(av)av.textContent=state.playerName.charAt(0).toUpperCase();
+  const lvl=Math.max(1,Math.floor(state.xp/500)+1);
+  state.level=lvl;
+  const titles=['NOVICE','STUDENT','SCHOLAR','SAGE','MASTER','LEGEND'];
+  const title=titles[Math.min(Math.floor(lvl/5),titles.length-1)];
+  document.getElementById('playerLevel').textContent='LVL '+lvl;
+  document.getElementById('playerTitle').textContent=title;
+  const nextXp=lvl*500;
+  document.getElementById('xpLabel').textContent=state.xp.toLocaleString()+' / '+nextXp.toLocaleString();
+  const pct=Math.min((state.xp%500)/500*100,100);
+  document.getElementById('xpBar').style.width=pct+'%';
+  document.getElementById('streakDays').textContent=state.streak;
+  const sd=document.getElementById('streakStatD');if(sd)sd.textContent=state.streak;
+}
+
+// ════════════════════════════════
+//  SUBJECT BARS
+// ════════════════════════════════
+function renderSubBars(){
+  const el=document.getElementById('subBars');
+  if(!el)return;
+  if(!state.subjects.length){el.innerHTML='<div style="font-size:12px;color:var(--muted);text-align:center;padding:20px;">No subjects yet — add your first one! ✦</div>';return;}
+  const max=Math.max(...state.subjects.map(s=>s.mins),1);
+  el.innerHTML=state.subjects.map(s=>`
+    <div class="sub-row">
+      <div class="sub-dot" style="background:${s.color}"></div>
+      <div class="sub-name">${s.name.split(' ')[0]}</div>
+      <div class="sub-bg"><div class="sub-fill" style="width:${(s.mins/max*100).toFixed(0)}%;background:${s.color};"></div></div>
+      <div class="sub-time">${Math.floor(s.mins/60)}h ${s.mins%60}m</div>
+    </div>`).join('');
+  const total=state.subjects.reduce((a,s)=>a+s.mins,0);
+  document.getElementById('todayTime').textContent=`${Math.floor(total/60)}h ${total%60}m`;
+}
+
+// ════════════════════════════════
+//  COMPLETION
+// ════════════════════════════════
+function renderCompList(){
+  const el=document.getElementById('compList');
+  if(!el)return;
+  if(!state.subjects.length){el.innerHTML='<div style="font-size:12px;color:var(--muted);text-align:center;padding:16px;">Add subjects to track progress</div>';return;}
+  el.innerHTML=state.subjects.map(s=>`
+    <div class="comp-item">
+      <div class="comp-hdr"><span class="comp-sub">${s.name}</span><span class="comp-pct" style="color:${s.color}">${s.comp}%</span></div>
+      <div class="comp-bar"><div class="comp-fill" style="width:${s.comp}%;background:${s.color};"></div></div>
+    </div>`).join('');
+  const avg=Math.round(state.subjects.reduce((a,s)=>a+s.comp,0)/state.subjects.length);
+  document.getElementById('overallComp').textContent=avg+'%';
+}
+
+// ════════════════════════════════
+//  TIMELINE
+// ════════════════════════════════
+function renderTimeline(){
+  const el=document.getElementById('planTimeline');
+  if(!el)return;
+  if(!state.tasks.length){el.innerHTML='<div style="font-size:12px;color:var(--muted);text-align:center;padding:16px;">No tasks yet — plan your day ✦</div>';return;}
+  const icons={done:'✓',active:'▶',upcoming:'○'};
+  el.innerHTML=state.tasks.map((t,i)=>`
+    <div class="tl-item" onclick="toggleTaskStatus(${i})">
+      <div class="tl-dot ${t.status}">${icons[t.status]}</div>
+      <div class="tl-content">
+        <div class="tl-time">${t.time}</div>
+        <div class="tl-task">${t.name}</div>
+        <div class="tl-detail">${t.detail}</div>
+      </div>
+    </div>`).join('');
+}
+function toggleTaskStatus(i){
+  const s=state.tasks[i];
+  const cycle={done:'upcoming',active:'done',upcoming:'active'};
+  s.status=cycle[s.status];
+  save();renderTimeline();
+  if(s.status==='done'){gainXP(50);toast('Task done! +50 XP ✦','success');}
+}
+
+// ════════════════════════════════
+//  FLASHCARDS
+// ════════════════════════════════
+function renderFlashcards(){
+  const cards=state.flashcards;
+  if(!cards.length)return;
+  if(fcIndex>=cards.length)fcIndex=0;
+  const c=cards[fcIndex];
+  const q=document.getElementById('cardQ');const a=document.getElementById('cardA');const cs=document.getElementById('cardSubject');
+  if(q)q.textContent=c.q;if(a)a.textContent=c.a;if(cs)cs.textContent=c.subj;
+  const fp=document.getElementById('flashProg');if(fp)fp.textContent=`${fcIndex+1}/${cards.length}`;
+}
+function renderFlashStats(){
+  const known=state.flashcards.filter(c=>c.status==='known').length;
+  const review=state.flashcards.filter(c=>c.status==='review').length;
+  const ek=document.getElementById('fcKnown');if(ek)ek.textContent=known;
+  const er=document.getElementById('fcReview');if(er)er.textContent=review;
+  const et=document.getElementById('fcTotal');if(et)et.textContent=state.flashcards.length;
+  const badge=document.getElementById('fcBadge');if(badge)badge.textContent=review;
+  const fd=document.getElementById('flashDone');if(fd)fd.textContent=known;
+  const el=document.getElementById('fcCardList');
+  if(el)el.innerHTML=state.flashcards.map((c,i)=>`
+    <div style="display:flex;align-items:center;gap:8px;padding:7px 9px;background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:7px;font-size:11px;">
+      <span style="color:${c.status==='known'?'var(--green)':'var(--rose)'};">${c.status==='known'?'✓':'↺'}</span>
+      <span style="flex:1;color:var(--muted);">${c.subj}</span>
+      <span style="color:var(--text2);flex:2;">${c.q.substring(0,40)}${c.q.length>40?'...':''}</span>
+      <span style="cursor:pointer;color:var(--rose);" onclick="removeFlashcard(${i})">✕</span>
+    </div>`).join('');
+}
+function flipCard(){fcFlipped=!fcFlipped;document.getElementById('flashcard').classList.toggle('flipped',fcFlipped);}
+function nextCard(result){
+  if(result==='know'){state.flashcards[fcIndex].status='known';gainXP(10);}
+  else{state.flashcards[fcIndex].status='review';}
+  fcFlipped=false;
+  document.getElementById('flashcard').classList.remove('flipped');
+  fcIndex=(fcIndex+1)%state.flashcards.length;
+  setTimeout(()=>{renderFlashcards();renderFlashStats();},300);
+  save();
+}
+function removeFlashcard(i){state.flashcards.splice(i,1);if(fcIndex>=state.flashcards.length)fcIndex=0;renderFlashcards();renderFlashStats();save();toast('Card removed','info');}
+
+// ════════════════════════════════
+//  MISTAKES
+// ════════════════════════════════
+function renderMistakes(){
+  const el=document.getElementById('mistakeList');
+  if(!el)return;
+  if(!state.mistakes.length){el.innerHTML='<div style="font-size:12px;color:var(--muted);text-align:center;padding:16px;">No mistakes logged yet ✓</div>';return;}
+  el.innerHTML=state.mistakes.map((m,i)=>`
+    <div class="mk-item">
+      <span style="color:var(--rose);font-size:14px;">⚠</span>
+      <div>
+        <h4>${m.topic}</h4>
+        <p>${m.desc}</p>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+          <span class="mk-cnt">Wrong ${m.count}×</span>
+          <span style="cursor:pointer;font-size:10px;color:var(--muted);" onclick="incrementMistake(${i})">+1</span>
+          <span style="cursor:pointer;font-size:10px;color:var(--rose);" onclick="removeMistake(${i})">clear</span>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function incrementMistake(i){state.mistakes[i].count++;save();renderMistakes();}
+function removeMistake(i){state.mistakes.splice(i,1);save();renderMistakes();toast('Mistake cleared ✓','success');}
+
+// ════════════════════════════════
+//  QUIZ LIST
+// ════════════════════════════════
+function renderQuizList(){
+  const el=document.getElementById('quizList');
+  if(!el)return;
+  if(!state.quizHistory.length){el.innerHTML='<div style="font-size:12px;color:var(--muted);text-align:center;padding:16px;">No quizzes yet — take one! 🎯</div>';return;}
+  const avg=Math.round(state.quizHistory.reduce((a,q)=>a+q.score,0)/state.quizHistory.length);
+  const as=document.getElementById('avgScore');if(as)as.textContent=avg+'%';
+  el.innerHTML=state.quizHistory.map(q=>{
+    const cls=q.score>=80?'qhi':q.score>=60?'qmid':'qlo';
+    return`<div class="quiz-item" onclick="openModal('quizModal')">
+      <div class="qscore ${cls}">${q.score}</div>
+      <div class="qi"><h4>${q.subject}</h4><p>${q.date} · ${q.questions} questions</p></div>
+    </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════
+//  SCHEDULE
+// ════════════════════════════════
+function renderSchedule(){
+  const el=document.getElementById('schedGrid');
+  const ai=document.getElementById('aiInsight');
+  if(!el)return;
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const today=new Date().getDay();
+  const todayIdx=today===0?6:today-1;
+  const subjects=state.subjects;
+  el.innerHTML=days.map((d,i)=>{
+    const s=subjects.length?subjects[i%subjects.length]:null;
+    const hasSub=s&&i<5;
+    const isToday=i===todayIdx;
+    return`<div class="sday-lbl">${d}</div><div class="sday-block ${hasSub?'has':''}${isToday?' today':''}">
+      ${hasSub?`<span style="font-size:9px;">${s.name.split(' ')[0]}</span><span class="stag" style="background:${s.color}22;color:${s.color}">${Math.floor(s.mins/60)+1}h</span>`:'<span>—</span>'}
+    </div>`;
+  }).join('');
+  if(ai&&state.subjects.length){
+    const weak=state.subjects.reduce((a,b)=>a.comp<b.comp?a:b);
+    ai.innerHTML=`🔮 <b style="color:var(--teal2)">Hindsight Insight:</b> Your weakest subject is <b style="color:var(--rose)">${weak.name}</b> at ${weak.comp}% completion. Schedule at least one extra session this week. You've got this! ☕`;
+  }
+}
+
+// ════════════════════════════════
+//  CHALLENGES
+// ════════════════════════════════
+function renderChallenges(){
+  const el=document.getElementById('challengeList');
+  if(!el)return;
+  const icons=['🌊','🐉','⚡','🌟','🧩','🏹','📚','🎯'];
+  el.innerHTML=state.challenges.map((c,i)=>`
+    <div class="ch-item" onclick="acceptChallenge(${i})">
+      <div class="ch-ico">${c.icon||icons[i%icons.length]}</div>
+      <div class="ch-inf"><h4>${c.name}</h4><p>${c.desc}</p></div>
+      <div class="ch-rew"><div class="ch-xp">+${c.xp} XP</div><div class="ch-diff ${c.diff}">${c.diff.toUpperCase()}</div></div>
+    </div>`).join('');
+}
+function acceptChallenge(i){
+  const c=state.challenges[i];
+  gainXP(c.xp);
+  state.challenges.splice(i,1);
+  save();renderChallenges();
+  toast(`Challenge complete! +${c.xp} XP ✦`,'success');
+}
+
+// ════════════════════════════════
+//  MUSIC
+// ════════════════════════════════
+const tracks=[
+  {title:'Alpha Waves — Deep Focus 40Hz',type:'🔬 Binaural Beats · Flow State',art:'🧠',color:'linear-gradient(135deg,var(--teal),var(--lavender))'},
+  {title:'Brown Noise — Concentration',type:'🌊 Brown Noise · ADHD Focus',art:'🌊',color:'linear-gradient(135deg,var(--accent2),var(--gold))'},
+  {title:'Lo-Fi Study Beats',type:'🎵 Theta Waves · Calm Focus',art:'🌿',color:'linear-gradient(135deg,var(--green),var(--teal))'},
+  {title:'Classical Focus — Mozart Effect',type:'🎼 Classical · Memory Boost',art:'🎼',color:'linear-gradient(135deg,var(--lavender),var(--rose))'},
+];
+function renderMusicPlayers(){
+  ['musicList','pomusicList'].forEach(listId=>{
+    const el=document.getElementById(listId);
+    if(!el)return;
+    el.innerHTML=tracks.map((t,i)=>`
+      <div class="music-wrap ${state.musicPlaying===i?'playing':''}" onclick="toggleMusic(${i})">
+        <div class="music-art" style="background:${t.color}">${t.art}</div>
+        <div class="music-info">
+          <div class="music-title">${t.title}</div>
+          <div class="music-type">${t.type}</div>
+          <div class="music-bar"><div class="music-fill" id="mf_${listId}_${i}" style="width:${state.musicPlaying===i?musicPct:0}%"></div></div>
+        </div>
+        <button class="mbtn">${state.musicPlaying===i?'⏸':'▶'}</button>
+      </div>`).join('');
+  });
+}
+function toggleMusic(i){
+  if(state.musicPlaying===i){state.musicPlaying=null;clearInterval(musicInterval);}
+  else{state.musicPlaying=i;musicPct=0;clearInterval(musicInterval);musicInterval=setInterval(()=>{musicPct=(musicPct+0.1)%100;updateMusicBars();},300);}
+  save();renderMusicPlayers();
+}
+function updateMusicBars(){
+  document.querySelectorAll('[id^="mf_"]').forEach(el=>{
+    const parts=el.id.split('_');
+    const idx=parseInt(parts[parts.length-1]);
+    if(idx===state.musicPlaying)el.style.width=musicPct+'%';
+  });
+}
+
+// ════════════════════════════════
+//  METHODS
+// ════════════════════════════════
+const methods=[
+  {icon:'🍅',name:'Pomodoro',desc:'25 min focus, 5 min break. Proven for sustained attention.'},
+  {icon:'🎯',name:'SMART Goals',desc:'Specific, Measurable, Achievable, Relevant, Time-bound.'},
+  {icon:'🔤',name:'ABCD Method',desc:'Prioritise tasks A→D by urgency and importance.'},
+  {icon:'🔁',name:'Spaced Rep.',desc:'Review at increasing intervals for long-term memory.'},
+  {icon:'🦆',name:'Feynman',desc:'Explain concepts simply to identify knowledge gaps.'},
+  {icon:'🧩',name:'Mind Map',desc:'Visual concept connections for holistic understanding.'},
+];
+function renderMethodGrid(){
+  const el=document.getElementById('methodGrid');
+  if(!el)return;
+  el.innerHTML=methods.map((m,i)=>`
+    <div class="method-card" onclick="selectMethod(${i})" id="mcard_${i}">
+      <div class="mico">${m.icon}</div>
+      <div class="mname">${m.name}</div>
+      <div class="mdesc">${m.desc}</div>
+    </div>`).join('');
+}
+function selectMethod(i){
+  document.querySelectorAll('[id^="mcard_"]').forEach(el=>el.classList.remove('active-m'));
+  document.getElementById('mcard_'+i).classList.add('active-m');
+  toast(`${methods[i].name} activated! Study smarter ✦`,'success');
+}
+
+// ════════════════════════════════
+//  ANALYTICS
+// ════════════════════════════════
+function renderAnalytics(){
+  const wt=document.getElementById('weekTotal');
+  if(wt){const wTotal=state.weeklyMins.reduce((a,b)=>a+b,0);wt.textContent=`${Math.floor(wTotal/60)}h ${wTotal%60}m`;}
+  const ss=document.getElementById('streakStat');if(ss)ss.textContent=state.streak;
+  const fd=document.getElementById('fcPerDay');if(fd)fd.textContent=state.flashcards.filter(c=>c.status==='known').length;
+  if(state.quizHistory.length){
+    const avg=Math.round(state.quizHistory.reduce((a,q)=>a+q.score,0)/state.quizHistory.length);
+    const as=document.getElementById('avgScore');if(as)as.textContent=avg+'%';
+  }
+  renderBarChart();
+  renderSectionTime();
+}
+function renderBarChart(){
+  const el=document.getElementById('weeklyBarChart');
+  if(!el)return;
+  const days=['M','T','W','T','F','S','S'];
+  const today=new Date().getDay();const ti=today===0?6:today-1;
+  state.weeklyMins[ti]=state.subjects.reduce((a,s)=>a+s.mins,0);
+  const max=Math.max(...state.weeklyMins,1);
+  el.innerHTML=state.weeklyMins.map((v,i)=>`
+    <div class="bar-wrap">
+      <div class="bar-val">${v?Math.floor(v/60)+'h':''}</div>
+      <div class="bar" style="height:${(v/max*100).toFixed(0)}%;background:${i===ti?'var(--accent)':'rgba(232,168,124,.2)'};${i===ti?'box-shadow:0 0 8px rgba(232,168,124,.3)':''}"></div>
+      <div class="bar-lbl" style="color:${i===ti?'var(--accent)':'var(--muted)'}">${days[i]}</div>
+    </div>`).join('');
+}
+function renderSectionTime(){
+  const el=document.getElementById('sectionTimeGrid');
+  if(!el)return;
+  const colors={'Dashboard':'var(--teal)','Flashpoints':'var(--rose)','Pomodoro':'var(--green)'};
+  el.innerHTML=Object.entries(state.sectionTime).filter(([k])=>['Dashboard','Flashpoints','Pomodoro'].includes(k)).map(([k,v])=>`
+    <div style="background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:8px;padding:9px;text-align:center;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:${colors[k]||'var(--accent)'}">${v}m</div>
+      <div style="font-size:9px;color:var(--muted);margin-top:2px;">${k}</div>
+    </div>`).join('');
+}
+function updateDNA(){
+  const total=state.subjects.reduce((a,s)=>a+s.mins,0);
+  const known=state.flashcards.filter(c=>c.status==='known').length;
+  const consistency=Math.min(100,state.streak*7+total/3);
+  const focus=Math.min(100,total/2);
+  const retention=state.flashcards.length?Math.min(100,Math.round(known/state.flashcards.length*100)):0;
+  const speed=Math.min(100,known*2);
+  [['dna1',consistency,'var(--teal)'],['dna2',focus,'var(--accent)'],['dna3',retention,'var(--green)'],['dna4',speed,'var(--gold)']].forEach(([id,val,col])=>{
+    const bar=document.getElementById(id);const lbl=document.getElementById(id+'v');
+    if(bar)bar.style.width=val.toFixed(0)+'%';
+    if(lbl){lbl.textContent=val.toFixed(0)+'%';lbl.style.color=col;}
+  });
+  const best=state.subjects.length?state.subjects.reduce((a,b)=>a.comp>b.comp?a:b,{name:'N/A',comp:0}):null;
+  const weak=state.subjects.length?state.subjects.reduce((a,b)=>a.comp<b.comp?a:b,{name:'N/A',comp:100}):null;
+  const ins=document.getElementById('dnaInsight');
+  if(ins)ins.innerHTML=`Focus peak: <b style="color:var(--accent)">9–12 AM</b>${best?' · Strongest: <b style="color:var(--green)">'+best.name+'</b>':''}${weak?' · Needs work: <b style="color:var(--rose)">'+weak.name+'</b>':''}`;
+}
+
+// ════════════════════════════════
+//  XP
+// ════════════════════════════════
+function gainXP(amt){
+  state.xp+=amt;
+  save();renderPlayer();
+  toast(`+${amt} XP ✦`,'success');
+}
+
+// ════════════════════════════════
+//  POMODORO
+// ════════════════════════════════
+const CIRC=351.86;
+function formatTime(s){return`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;}
+function setRing(id,rem,total){const el=document.getElementById(id);if(el)el.style.strokeDashoffset=CIRC*(rem/total);}
+function renderDots(){
+  ['miniDots','mainDots'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    el.innerHTML=[0,1,2,3].map(i=>`<div class="pdot ${i<pomoState.sessions?'done':''}"></div>`).join('');
+  });
+  const sn=document.getElementById('mainSessionNum');if(sn)sn.textContent=pomoState.sessions+1;
+}
+function pomoTick(){
+  pomoState.time--;
+  const total=pomoState.phase==='focus'?25*60:5*60;
+  const timeStr=formatTime(pomoState.time);
+  ['miniTime','mainTime','focusTimer'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=timeStr;});
+  setRing('miniRing',pomoState.time,total);setRing('mainRing',pomoState.time,total);
+  const pct=((total-pomoState.time)/total*100)+'%';
+  const fp=document.getElementById('focusProgFill');if(fp)fp.style.width=pct;
+  if(pomoState.time<=0){
+    if(pomoState.phase==='focus'){
+      pomoState.sessions=(pomoState.sessions+1)%4;
+      pomoState.phase='break';pomoState.time=5*60;
+      gainXP(100);
+      toast('Focus session done! Take a break ☕','success');
+      const sel=document.getElementById('pomoSubjectSel');
+      const subjName=sel?sel.value:null;
+      if(subjName&&subjName!=='General Study'){const s=state.subjects.find(x=>x.name===subjName);if(s){s.mins+=25;state.weeklyMins[new Date().getDay()===0?6:new Date().getDay()-1]+=25;}}
+      save();renderSubBars();renderBarChart();
+    } else {
+      pomoState.phase='focus';pomoState.time=25*60;
+      toast('Break over — back to it! 📖','info');
+    }
+    ['miniPhase','mainPhase','focusPhaseEl'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=pomoState.phase.toUpperCase();});
+    renderDots();
+  }
+}
+function startPomo(){
+  if(pomoState.interval)clearInterval(pomoState.interval);
+  pomoState.active=true;
+  pomoState.interval=setInterval(pomoTick,1000);
+  ['miniBtnStart','mainBtnStart'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='⏸ Pause';});
+  const fp=document.getElementById('focusPauseBtn');if(fp)fp.textContent='⏸ Pause';
+}
+function stopPomo(){
+  clearInterval(pomoState.interval);pomoState.active=false;
+  ['miniBtnStart','mainBtnStart'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='▶ Resume';});
+}
+function resetPomo(){
+  stopPomo();pomoState.time=25*60;pomoState.phase='focus';
+  ['miniTime','mainTime','focusTimer'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='25:00';});
+  setRing('miniRing',25*60,25*60);setRing('mainRing',25*60,25*60);
+  ['miniBtnStart','mainBtnStart'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='▶ Start';});
+  const fp=document.getElementById('focusProgFill');if(fp)fp.style.width='0%';
+}
+function toggleMiniPomo(){pomoState.active?stopPomo():startPomo();}
+function toggleMainPomo(){pomoState.active?stopPomo():startPomo();}
+function resetMiniPomo(){resetPomo();}
+function resetMainPomo(){resetPomo();}
+
+// ════════════════════════════════
+//  FOCUS MODE
+// ════════════════════════════════
+function openFocusMode(){
+  document.getElementById('focusOv').classList.add('active');
+  const sel=document.getElementById('pomoSubjectSel');
+  const el=document.getElementById('focusSub');
+  if(el&&sel)el.textContent=sel.value+' — Deep Work Session';
+  if(!pomoState.active)startPomo();
+  focusPaused=false;
+}
+function closeFocusMode(){document.getElementById('focusOv').classList.remove('active');}
+function toggleFocusPause(){
+  const btn=document.getElementById('focusPauseBtn');
+  if(pomoState.active){stopPomo();focusPaused=true;if(btn)btn.textContent='▶ Resume';}
+  else{startPomo();focusPaused=false;if(btn)btn.textContent='⏸ Pause';}
+}
+
+// ════════════════════════════════
+//  CALCULATOR
+// ════════════════════════════════
+function buildBasicBtns(){
+  return`
+    <button class="cbtn cclr" onclick="ci('C')">C</button>
+    <button class="cbtn cop" onclick="ci('(')">(</button>
+    <button class="cbtn cop" onclick="ci(')')">)</button>
+    <button class="cbtn cop" onclick="ci('/')">÷</button>
+    <button class="cbtn cnum" onclick="ci('7')">7</button>
+    <button class="cbtn cnum" onclick="ci('8')">8</button>
+    <button class="cbtn cnum" onclick="ci('9')">9</button>
+    <button class="cbtn cop" onclick="ci('*')">×</button>
+    <button class="cbtn cnum" onclick="ci('4')">4</button>
+    <button class="cbtn cnum" onclick="ci('5')">5</button>
+    <button class="cbtn cnum" onclick="ci('6')">6</button>
+    <button class="cbtn cop" onclick="ci('-')">−</button>
+    <button class="cbtn cnum" onclick="ci('1')">1</button>
+    <button class="cbtn cnum" onclick="ci('2')">2</button>
+    <button class="cbtn cnum" onclick="ci('3')">3</button>
+    <button class="cbtn cop" onclick="ci('+')">+</button>
+    <button class="cbtn cnum" onclick="ci('0')" style="grid-column:span 2">0</button>
+    <button class="cbtn cnum" onclick="ci('.')">.</button>
+    <button class="cbtn ceq" onclick="ci('=')">=</button>`;
+}
+function buildSciBtns(){
+  return`
+    <button class="cbtn csci" onclick="ci('Math.sin(')">sin</button>
+    <button class="cbtn csci" onclick="ci('Math.cos(')">cos</button>
+    <button class="cbtn csci" onclick="ci('Math.tan(')">tan</button>
+    <button class="cbtn cclr" onclick="ci('C')">C</button>
+    <button class="cbtn csci" onclick="ci('Math.log10(')">log</button>
+    <button class="cbtn csci" onclick="ci('Math.log(')">ln</button>
+    <button class="cbtn csci" onclick="ci('Math.sqrt(')">√</button>
+    <button class="cbtn cop" onclick="ci('/')">÷</button>
+    <button class="cbtn csci" onclick="ci('**')">xʸ</button>
+    <button class="cbtn cnum" onclick="ci('7')">7</button>
+    <button class="cbtn cnum" onclick="ci('8')">8</button>
+    <button class="cbtn cnum" onclick="ci('9')">9</button>
+    <button class="cbtn csci" onclick="ci(Math.PI.toString())">π</button>
+    <button class="cbtn cnum" onclick="ci('4')">4</button>
+    <button class="cbtn cnum" onclick="ci('5')">5</button>
+    <button class="cbtn cnum" onclick="ci('6')">6</button>
+    <button class="cbtn cop" onclick="ci('*')">×</button>
+    <button class="cbtn csci" onclick="ci(Math.E.toString())">e</button>
+    <button class="cbtn cnum" onclick="ci('1')">1</button>
+    <button class="cbtn cnum" onclick="ci('2')">2</button>
+    <button class="cbtn cnum" onclick="ci('3')">3</button>
+    <button class="cbtn cop" onclick="ci('-')">−</button>
+    <button class="cbtn csci" onclick="ci('⌫')">⌫</button>
+    <button class="cbtn cnum" onclick="ci('0')" style="grid-column:span 2">0</button>
+    <button class="cbtn cnum" onclick="ci('.')">.</button>
+    <button class="cbtn cop" onclick="ci('+')">+</button>
+    <button class="cbtn ceq" onclick="ci('=')" style="grid-column:span 4">=</button>`;
+}
+function initCalc(){const el=document.getElementById('calcBtns');if(el)el.innerHTML=buildBasicBtns();}
+function setCalcMode(mode,el){
+  calcMode=mode;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const b=document.getElementById('calcBtns');
+  if(b)b.innerHTML=mode==='sci'?buildSciBtns():buildBasicBtns();
+}
+function ci(val){
+  const d=document.getElementById('calcVal');const ex=document.getElementById('calcExpr');
+  if(val==='C'){calcExpr='';d.textContent='0';ex.textContent='';return;}
+  if(val==='⌫'){calcExpr=calcExpr.slice(0,-1);d.textContent=calcExpr||'0';return;}
+  if(val==='='){
+    try{
+      ex.textContent=calcExpr+' =';
+      let expr=calcExpr.replace(/÷/g,'/').replace(/×/g,'*');
+      let r=Function('"use strict";return('+expr+')')();
+      d.textContent=parseFloat(r.toFixed(10)).toString();
+      calcExpr=r.toString();
+    }catch{d.textContent='Error';calcExpr='';}
+    return;
+  }
+  calcExpr+=val;d.textContent=calcExpr;
+}
+document.addEventListener('keydown',e=>{
+  if(currentPage!=='calculator')return;
+  const map={'0':'0','1':'1','2':'2','3':'3','4':'4','5':'5','6':'6','7':'7','8':'8','9':'9','+':'+','-':'-','*':'*','/':'/','Enter':'=','=':'=','Backspace':'⌫','Escape':'C','.':'.'};
+  if(map[e.key])ci(map[e.key]);
+});
+
+// ════════════════════════════════
+//  API KEY MANAGEMENT
+// ════════════════════════════════
+let apiKeyVisible=false;
+function saveApiKey(){
+  const val=document.getElementById('apiKeyInput').value.trim();
+  if(!val){toast('Enter an API key first','error');return;}
+  if(!val.startsWith('sk-ant')){toast('That doesn\'t look like an Anthropic key','error');return;}
+  state.apiKey=val;
+  save();
+  updateApiStatus();
+  toast('API key saved! Claude AI is now active ✦','success');
+}
+function toggleApiKeyVis(){
+  apiKeyVisible=!apiKeyVisible;
+  const inp=document.getElementById('apiKeyInput');
+  if(inp)inp.type=apiKeyVisible?'text':'password';
+}
+function updateApiStatus(){
+  const dot=document.getElementById('apiStatusDot');
+  const txt=document.getElementById('apiStatusText');
+  const mDot=document.getElementById('aiModelDot');
+  const mLbl=document.getElementById('aiModelLabel');
+  if(state.apiKey&&state.apiKey.startsWith('sk-ant')){
+    if(dot){dot.style.background='var(--green)';}
+    if(txt){txt.textContent='Claude API connected — real AI responses enabled';txt.style.color='var(--green)';}
+    if(mDot){mDot.style.background='var(--green)';}
+    if(mLbl){mLbl.innerHTML='<span>claude-sonnet-4-5</span> · Live';}
+    const inp=document.getElementById('apiKeyInput');
+    if(inp){inp.value=state.apiKey.substring(0,12)+'••••••••••••••';}
+  } else {
+    if(dot){dot.style.background='var(--muted)';}
+    if(txt){txt.textContent='No API key — using built-in responses';txt.style.color='var(--muted)';}
+    if(mDot){mDot.classList.remove('ok');mDot.classList.add('none');}
+    if(mLbl){mLbl.innerHTML='Built-in (offline mode)';}
+  }
+}
+
+// ════════════════════════════════
+//  CHATBOT — REAL CLAUDE API
+// ════════════════════════════════
+let chatHistory=[];
+const botDB=[
+  {keys:['quiz','test me'],ans:'Quiz time! 🎯 Here\'s a question:\n\nWhat is the time complexity of binary search?\nA) O(n)   B) O(log n)   C) O(n²)   D) O(1)\n\nReply with A, B, C or D!'},
+  {keys:['plan','revision','schedule'],ans:'📅 Personalised revision plan:\n• Today: Your weakest subject (2h) → review flashcards (30m)\n• Tomorrow: Second weakest + mistake review (2h)\n• Day 3: Mock test simulation\n• Day 4–5: Weak topic deep dive\n• Day 6–7: Past mistakes + spaced repetition\n\nWant me to break any day down further?'},
+  {keys:['dynamic programming','dp'],ans:'Dynamic Programming in a nutshell 🧩\n\n1. Identify overlapping subproblems\n2. Define the recurrence relation\n3. Store results (memoization or tabulation)\n4. Build answer from stored results\n\nKey insight: if you\'ve solved it before, don\'t solve it again!\n\nStart with: Fibonacci → Coin Change → 0/1 Knapsack → LCS'},
+  {keys:['weak','struggle','worst'],ans:'Here\'s your weak area summary 📊:\n\nCheck your Mistake Tracker and Flashcard stats on the left — your most-missed cards reveal your weak zones.\n\nSuggested order: tackle your lowest-completion subject first, then most-mistaken topics. Small wins compound! ✦'},
+  {keys:['motivat','tired','inspire'],ans:'You\'ve got this! ☕\n\n"The expert in anything was once a beginner."\n\nEvery 25-minute session you finish is a brick in your foundation. Your streak proves consistency. One more session — then rest. You\'ve earned it. 💪'},
+  {keys:['method','technique','how to study'],ans:'Top study methods based on your profile 🎯\n\n1. 🍅 Pomodoro — work in 25 min focused bursts\n2. 🔁 Spaced Repetition — review at increasing intervals\n3. 🦆 Feynman Technique — explain concepts simply to spot gaps\n\nTip: Use Feynman for anything confusing. If you can\'t explain it simply, you don\'t understand it yet.'},
+  {keys:['hello','hi','hey','helo','hii'],ans:'Hey there! Ready to study smarter? ☕\n\nI can help you:\n• Quiz you on any subject\n• Build a revision plan\n• Explain tough concepts\n• Track your weak areas\n• Motivate you when energy dips\n\nWhat do you need right now?'},
+];
+function buildSystemPrompt(){
+  const weak=state.subjects.length?state.subjects.reduce((a,b)=>a.comp<b.comp?a:b):{name:'unknown'};
+  const totalMins=state.subjects.reduce((a,s)=>a+s.mins,0);
+  const known=state.flashcards.filter(c=>c.status==='known').length;
+  return `You are a warm, encouraging AI study companion inside StudyForge — a study tracker powered by Hindsight (Vectorise). Be concise, friendly and practical. Use occasional emoji.
+
+Student: ${state.playerName}, ${state.playerMajor} student, ${state.playerYear}.
+Study data: ${totalMins} total study minutes logged today. ${state.flashcards.length} flashcards, ${known} mastered. Streak: ${state.streak} days.
+Subjects: ${state.subjects.map(s=>s.name+' ('+s.comp+'% complete)').join(', ')||'none yet'}.
+Weakest subject: ${weak.name}.
+Mistakes logged: ${state.mistakes.length}.
+
+Keep responses under 150 words unless explaining a concept. Be supportive and specific. Reference their actual data when relevant.`;
+}
+async function sendChatToAPI(userMsg){
+  chatHistory.push({role:'user',content:userMsg});
+  const loadingId='loading_'+Date.now();
+  addChatMsg('<div class="loading-dots"><span></span><span></span><span></span></div>','bot',loadingId);
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-5',
+        max_tokens:400,
+        system:buildSystemPrompt(),
+        messages:chatHistory
+      })
+    });
+    const data=await res.json();
+    const loadEl=document.getElementById(loadingId);if(loadEl)loadEl.closest('.cmsg').remove();
+    if(data.content&&data.content[0]){
+      const reply=data.content[0].text;
+      chatHistory.push({role:'assistant',content:reply});
+      addChatMsg(reply,'bot');
+    } else if(data.error){
+      addChatMsg('API error: '+data.error.message+'\n\nCheck your API key in the settings above ↑','bot');
+    }
+  }catch(err){
+    const loadEl=document.getElementById(loadingId);if(loadEl)loadEl.closest('.cmsg').remove();
+    addChatMsg('Could not reach Claude API. Check your key and network connection.','bot');
+  }
+}
+function botReply(msg){
+  const lower=msg.toLowerCase();
+  for(const entry of botDB){
+    if(entry.keys.some(k=>lower.includes(k)))return entry.ans;
+  }
+  return `Good question! 📖\n\nFor "${msg}" — I'd suggest starting with your weakest subject today. Check your flashcards for related cards, or log a mistake in the Mistake Tracker if you're stuck.\n\nWant me to explain a specific concept or quiz you?`;
+}
+function addChatMsg(text,type,id){
+  const box=document.getElementById('chatbox');
+  const d=document.createElement('div');
+  d.className=`cmsg ${type}`;
+  if(id)d.id=id;
+  const av=type==='bot'?'<div class="cav">✦</div>':'';
+  d.innerHTML=`${av}<div class="cbub">${text.replace?text.replace(/\n/g,'<br>'):text}</div>`;
+  box.appendChild(d);
+  box.scrollTop=box.scrollHeight;
+}
+function sendChat(){
+  const inp=document.getElementById('chatInp');
+  const msg=inp.value.trim();
+  if(!msg)return;
+  addChatMsg(msg,'user');
+  inp.value='';
+  if(state.apiKey&&state.apiKey.startsWith('sk-ant')){
+    sendChatToAPI(msg);
+  } else {
+    setTimeout(()=>addChatMsg(botReply(msg),'bot'),600);
+  }
+}
+function quickChat(msg){
+  showPage('chatbot',document.querySelector('.nav-item[onclick*="chatbot"]'));
+  setTimeout(()=>{document.getElementById('chatInp').value=msg;sendChat();},150);
+}
+function initChatbot(){
+  const greeting=state.apiKey&&state.apiKey.startsWith('sk-ant')
+    ?`Hello ${state.playerName}! 👋 I'm your AI Study Companion, powered by Claude. Ask me anything — concepts, quizzes, revision plans, or just some motivation. I can see your study data and give you personalised help.`
+    :`Hello ${state.playerName}! 👋 I'm your Study Companion. I'm running in offline mode — add your Anthropic API key above to unlock real AI responses.\n\nIn the meantime I can still help with common study topics, revision plans, and motivation!`;
+  chatHistory=[];
+  addChatMsg(greeting,'bot');
+}
+
+// ════════════════════════════════
+//  QUIZ GAME
+// ════════════════════════════════
+const quizBank=[
+  {q:'What is the time complexity of binary search?',opts:['O(n)','O(log n)','O(n²)','O(1)'],correct:1,subj:'Data Structures'},
+  {q:'Which protocol operates at the Transport layer?',opts:['IP','HTTP','TCP','ARP'],correct:2,subj:'Networks'},
+  {q:'What does ACID stand for in DBMS?',opts:['Atomicity, Consistency, Isolation, Durability','All Correct In Design','Automatic Control In DB','None of above'],correct:0,subj:'DBMS'},
+  {q:'What is the worst-case time complexity of QuickSort?',opts:['O(n log n)','O(n)','O(n²)','O(log n)'],correct:2,subj:'Algorithms'},
+  {q:'What is a semaphore used for?',opts:['Memory allocation','Process synchronization','CPU scheduling','File management'],correct:1,subj:'OS'},
+  {q:'Which data structure uses LIFO?',opts:['Queue','Stack','Heap','Tree'],correct:1,subj:'Data Structures'},
+  {q:'What does DNS stand for?',opts:['Domain Name System','Data Network Service','Digital Node System','Direct Network Source'],correct:0,subj:'Networks'},
+];
+let quizCurrent=0,quizScore=0,quizAnswered=false;
+function startQuiz(){quizCurrent=0;quizScore=0;renderQuizQuestion();}
+function renderQuizQuestion(){
+  const el=document.getElementById('quizContent');
+  if(!el)return;
+  if(quizCurrent>=quizBank.length){
+    const pct=Math.round(quizScore/quizBank.length*100);
+    el.innerHTML=`<div style="text-align:center;padding:20px;">
+      <div style="font-size:48px;margin-bottom:12px;">${pct>=80?'🏆':pct>=60?'⚡':'📚'}</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:32px;color:var(--text);">${pct}%</div>
+      <div style="font-size:13px;color:var(--muted);margin:8px 0;">${quizScore}/${quizBank.length} correct</div>
+      <div style="margin:16px 0;padding:11px;background:rgba(126,184,164,.05);border-radius:9px;font-size:12px;color:var(--text2);">
+        ${pct>=80?'Excellent work! You\'ve got these topics down ✦':pct>=60?'Good job! Review the ones you missed.':'Keep studying — you\'re building the foundation!'}
+      </div>
+      <button class="mbtn-primary" onclick="saveQuizResult(${pct});closeModal('quizModal')" style="width:100%">Save Result & Close</button>
+    </div>`;
+    return;
+  }
+  quizAnswered=false;
+  const q=quizBank[quizCurrent];
+  el.innerHTML=`<div style="font-size:10px;color:var(--muted);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;">${q.subj} · Question ${quizCurrent+1}/${quizBank.length}</div>
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-opts">${q.opts.map((o,i)=>`<div class="quiz-opt" onclick="answerQuiz(${i})" id="qopt_${i}">${String.fromCharCode(65+i)}. ${o}</div>`).join('')}</div>
+    <div class="quiz-result" id="qresult"></div>`;
+}
+function answerQuiz(i){
+  if(quizAnswered)return;
+  quizAnswered=true;
+  const q=quizBank[quizCurrent];
+  document.querySelectorAll('.quiz-opt').forEach(el=>el.classList.add('answered'));
+  const chosen=document.getElementById('qopt_'+i);
+  const correct=document.getElementById('qopt_'+q.correct);
+  correct.classList.add('correct');
+  const res=document.getElementById('qresult');
+  if(i===q.correct){quizScore++;chosen.classList.add('correct');res.textContent='✦ Correct! +25 XP';res.className='quiz-result show ok';gainXP(25);}
+  else{chosen.classList.add('wrong');res.textContent=`Not quite. The answer: ${q.opts[q.correct]}`;res.className='quiz-result show fail';
+    const existing=state.mistakes.find(m=>m.topic.includes(q.subj));
+    if(existing)existing.count++;else state.mistakes.push({topic:q.subj+' — '+q.q.substring(0,35),desc:'Wrong answer: '+q.opts[i],count:1});
+    save();}
+  setTimeout(()=>{quizCurrent++;renderQuizQuestion();},1800);
+}
+function saveQuizResult(pct){
+  state.quizHistory.unshift({subject:'Mixed Quiz',date:new Date().toLocaleDateString('en-IN',{month:'short',day:'numeric'}),score:pct,questions:quizBank.length});
+  if(state.quizHistory.length>10)state.quizHistory.pop();
+  save();renderQuizList();toast(`Quiz saved! Score: ${pct}% ✦`,'success');
+}
+
+// ════════════════════════════════
+//  HINDSIGHT — VECTORISE
+// ════════════════════════════════
+function renderHindsight(){
+  const known=state.flashcards.filter(c=>c.status==='known').length;
+  const total=state.flashcards.length;
+  const retention=total?Math.round(known/total*100):0;
+  const cycles=state.quizHistory.length+Math.floor(state.streak/3);
+  const acc=state.quizHistory.length?Math.round(state.quizHistory.reduce((a,q)=>a+q.score,0)/state.quizHistory.length):0;
+  const m1=document.getElementById('hm1');const m2=document.getElementById('hm2');const m3=document.getElementById('hm3');
+  if(m1)m1.textContent=retention+'%';if(m2)m2.textContent=cycles;if(m3)m3.textContent=acc+'%';
+  const insight=document.getElementById('hindsightInsight');
+  if(insight){
+    const weak=state.subjects.length?state.subjects.reduce((a,b)=>a.comp<b.comp?a:b):{name:'—'};
+    insight.innerHTML=`🔮 <b>Hindsight Insight:</b> Based on your reflection data, you retain <b>${retention}%</b> of your flashcard material. Your weakest area is <b>${weak.name}</b>. ${state.streak>3?'Your '+state.streak+'-day streak shows strong consistency.':'Build a daily habit — even 25 minutes counts.'} ${acc>70?'Quiz performance is strong — push harder topics next.':'Focus review sessions on your mistake tracker topics.'}`;
+  }
+  renderHindsightTimeline();
+  renderSpacedRep();
+}
+function renderHindsightTimeline(){
+  const el=document.getElementById('hindsightTimeline');
+  if(!el)return;
+  const entries=[...state.hindsightEntries];
+  // Auto-generate from activity
+  if(state.quizHistory.length){
+    entries.push({date:state.quizHistory[0].date,title:'Quiz completed',desc:`${state.quizHistory[0].subject} — ${state.quizHistory[0].score}%`,color:'var(--teal)'});
+  }
+  if(state.flashcards.filter(c=>c.status==='known').length>0){
+    entries.push({date:'Today',title:'Flashpoint mastered',desc:`${state.flashcards.filter(c=>c.status==='known').length} cards marked as known`,color:'var(--green)'});
+  }
+  if(state.mistakes.length){
+    entries.push({date:'This week',title:'Mistakes logged',desc:`${state.mistakes.length} weak areas identified for review`,color:'var(--rose)'});
+  }
+  if(!entries.length){el.innerHTML='<div style="font-size:12px;color:var(--muted);text-align:center;padding:20px;">Complete quizzes and flashcards to build your reflection timeline</div>';return;}
+  el.innerHTML=entries.slice(0,6).map(e=>`
+    <div class="h-tl-item">
+      <div class="h-tl-dot" style="background:${e.color}"></div>
+      <div class="h-tl-content"><h4>${e.title}</h4><p>${e.desc}</p></div>
+      <div class="h-tl-date">${e.date}</div>
+    </div>`).join('');
+}
+function renderSpacedRep(){
+  const el=document.getElementById('spacedRepMap');
+  const nrl=document.getElementById('nextReviewList');
+  if(!el)return;
+  const intervals=[1,3,7,14,30];
+  el.innerHTML=state.subjects.slice(0,5).map(s=>`
+    <div class="sub-row">
+      <div class="sub-dot" style="background:${s.color}"></div>
+      <div class="sub-name">${s.name.split(' ')[0]}</div>
+      <div class="sub-bg"><div class="sub-fill" style="width:${s.comp}%;background:${s.color};"></div></div>
+      <div class="sub-time" style="font-size:10px;color:${s.comp<50?'var(--rose)':'var(--green)'};">${s.comp<50?'⚠ Soon':'✓ OK'}</div>
+    </div>`).join('');
+  if(nrl){
+    const reviews=state.subjects.filter(s=>s.comp<80).slice(0,3);
+    nrl.innerHTML=reviews.map((s,i)=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;font-size:11px;padding:5px 0;border-bottom:1px solid var(--border);">
+        <span style="color:var(--text2);">${s.name}</span>
+        <span style="font-family:'JetBrains Mono',monospace;color:var(--teal);font-size:10px;">in ${intervals[i]||7}d</span>
+      </div>`).join('')||'<div style="font-size:11px;color:var(--muted);">All subjects on track ✓</div>';
+  }
+}
+function runHindsightReview(){
+  const weak=state.subjects.length?state.subjects.reduce((a,b)=>a.comp<b.comp?a:b):{name:'No subjects yet'};
+  const known=state.flashcards.filter(c=>c.status==='known').length;
+  toast(`Hindsight review: Focus on ${weak.name} — ${known} cards mastered ✦`,'info');
+  renderHindsight();
+}
+function addHindsightEntry(){
+  const topic=prompt('What did you reflect on today?');
+  if(!topic)return;
+  state.hindsightEntries.unshift({date:'Today',title:'Reflection entry',desc:topic,color:'var(--lavender)'});
+  save();renderHindsightTimeline();toast('Reflection logged ✦','success');
+}
+
+// ════════════════════════════════
+//  NODE CANVAS
+// ════════════════════════════════
+let canvasFrame=null;
+function initCanvas(){
+  if(canvasFrame)cancelAnimationFrame(canvasFrame);
+  const canvas=document.getElementById('nc');
+  if(!canvas)return;
+  const wrap=canvas.parentElement;
+  canvas.width=wrap.clientWidth;canvas.height=wrap.clientHeight;
+  const ctx=canvas.getContext('2d');
+  const mColors={'CS':'#7eb8a4','ECE':'#e8a87c','Biotech':'#89b89a','Mech':'#d4a95a','Civil':'#c4796a','Med':'#9b8ec4'};
+  const you={x:canvas.width/2,y:canvas.height/2,r:13,name:state.playerName.split(' ')[0],color:'#e8a87c',vx:0,vy:0};
+  const peers=state.nodes.map(n=>({
+    x:Math.random()*canvas.width,y:Math.random()*canvas.height,
+    r:5+Math.random()*6,name:n.name.split(' ')[0],
+    color:mColors[n.major]||'#7eb8a4',major:n.major,
+    vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5,
+  }));
+  const allNodes=[you,...peers];
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    peers.forEach(n=>{
+      const dx=n.x-you.x,dy=n.y-you.y,dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<200){ctx.beginPath();ctx.moveTo(you.x,you.y);ctx.lineTo(n.x,n.y);ctx.strokeStyle=`rgba(232,168,124,${Math.max(0,1-dist/200)*.2})`;ctx.lineWidth=1;ctx.stroke();}
+      for(let j=1;j<peers.length;j++){
+        const dx2=n.x-peers[j].x,dy2=n.y-peers[j].y,d2=Math.sqrt(dx2*dx2+dy2*dy2);
+        if(d2<90){ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(peers[j].x,peers[j].y);ctx.strokeStyle=`rgba(255,255,255,${(1-d2/90)*.05})`;ctx.lineWidth=.5;ctx.stroke();}
+      }
+    });
+    allNodes.forEach((n,i)=>{
+      ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+      ctx.fillStyle=n.color+(i===0?'ff':'99');ctx.fill();
+      if(i===0){ctx.strokeStyle=n.color;ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.arc(n.x,n.y,n.r+5,0,Math.PI*2);ctx.strokeStyle=n.color+'33';ctx.lineWidth=3;ctx.stroke();}
+      if(i===0||n.r>9){ctx.fillStyle='rgba(240,232,220,.8)';ctx.font=`${i===0?'bold 10px':'9px'} Inter`;ctx.textAlign='center';ctx.fillText(n.name,n.x,n.y+n.r+11);}
+      n.x+=n.vx;n.y+=n.vy;
+      if(n.x<n.r||n.x>canvas.width-n.r)n.vx*=-1;
+      if(n.y<n.r||n.y>canvas.height-n.r)n.vy*=-1;
+    });
+    canvasFrame=requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// ════════════════════════════════
+//  MODALS
+// ════════════════════════════════
+function openModal(id){
+  if(id==='quizModal')startQuiz();
+  if(id==='addCompModal')buildCompUpdateList();
+  if(id==='profileModal'){document.getElementById('pName').value=state.playerName;document.getElementById('pMajor').value=state.playerMajor;document.getElementById('pYear').value=state.playerYear;}
+  document.getElementById(id).classList.add('active');
+}
+function closeModal(id){document.getElementById(id).classList.remove('active');}
+document.querySelectorAll('.modal-ov').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('active');});});
+
+function buildCompUpdateList(){
+  const el=document.getElementById('compUpdateList');
+  if(!el)return;
+  if(!state.subjects.length){el.innerHTML='<div style="font-size:12px;color:var(--muted);">Add subjects first ✦</div>';return;}
+  el.innerHTML=state.subjects.map((s,i)=>`
+    <div style="margin-bottom:8px;">
+      <label style="font-size:11px;color:var(--muted);display:block;margin-bottom:4px;">${s.name}</label>
+      <input type="range" min="0" max="100" value="${s.comp}" style="width:100%;accent-color:var(--accent);" oninput="this.nextElementSibling.textContent=this.value+'%'" data-idx="${i}">
+      <span style="font-size:11px;color:var(--accent);font-family:'JetBrains Mono',monospace;">${s.comp}%</span>
+    </div>`).join('');
+}
+function saveCompletions(){
+  document.querySelectorAll('#compUpdateList input[type=range]').forEach(inp=>{
+    state.subjects[parseInt(inp.dataset.idx)].comp=parseInt(inp.value);
+  });
+  save();renderCompList();closeModal('addCompModal');toast('Completion updated! ✦','success');
+}
+
+// ════════════════════════════════
+//  ADD FUNCTIONS
+// ════════════════════════════════
+function saveProfile(){
+  state.playerName=document.getElementById('pName').value||state.playerName;
+  state.playerMajor=document.getElementById('pMajor').value;
+  state.playerYear=document.getElementById('pYear').value;
+  save();renderPlayer();closeModal('profileModal');toast('Profile saved ✦','success');
+}
+function addSubject(){
+  const name=document.getElementById('newSubjName').value.trim();
+  const mins=parseInt(document.getElementById('newSubjTime').value)||60;
+  const comp=parseInt(document.getElementById('newSubjComp').value)||0;
+  const color=document.getElementById('newSubjColor').value;
+  if(!name){toast('Enter a subject name','error');return;}
+  state.subjects.push({name,mins,comp,color});
+  const sel=document.getElementById('pomoSubjectSel');
+  if(sel){const o=document.createElement('option');o.textContent=name;sel.appendChild(o);}
+  save();renderSubBars();renderCompList();closeModal('addSubjModal');toast(`${name} added! ✦`,'success');
+  document.getElementById('newSubjName').value='';document.getElementById('newSubjTime').value='';document.getElementById('newSubjComp').value='';
+}
+function addTask(){
+  const name=document.getElementById('taskName').value.trim();
+  const subj=document.getElementById('taskSubj').value.trim();
+  const time=document.getElementById('taskTime').value.trim();
+  const detail=document.getElementById('taskDetail').value.trim();
+  if(!name){toast('Enter a task name','error');return;}
+  state.tasks.push({name,subj,time:time||'Today',detail:detail||'',status:'upcoming'});
+  save();renderTimeline();closeModal('addTaskModal');toast('Task added!','success');
+  ['taskName','taskSubj','taskTime','taskDetail'].forEach(id=>document.getElementById(id).value='');
+}
+function addFlashcard(){
+  const subj=document.getElementById('fcSubj').value.trim();
+  const q=document.getElementById('fcQ').value.trim();
+  const a=document.getElementById('fcA').value.trim();
+  if(!q||!a){toast('Fill in question and answer','error');return;}
+  state.flashcards.push({subj:subj||'General',q,a,status:'review'});
+  save();renderFlashcards();renderFlashStats();closeModal('addFlashModal');toast('Flashcard added! ✦','success');
+  ['fcSubj','fcQ','fcA'].forEach(id=>document.getElementById(id).value='');
+}
+function addMistake(){
+  const topic=document.getElementById('mkTopic').value.trim();
+  const desc=document.getElementById('mkDesc').value.trim();
+  if(!topic){toast('Enter a topic','error');return;}
+  const existing=state.mistakes.find(m=>m.topic===topic);
+  if(existing){existing.count++;existing.desc=desc||existing.desc;}
+  else state.mistakes.push({topic,desc:desc||'',count:1});
+  save();renderMistakes();closeModal('addMistakeModal');toast('Mistake logged ✦','info');
+  ['mkTopic','mkDesc'].forEach(id=>document.getElementById(id).value='');
+}
+function addNode(){
+  const name=document.getElementById('nodeName').value.trim();
+  const major=document.getElementById('nodeMajor').value;
+  if(!name){toast('Enter peer name','error');return;}
+  state.nodes.push({name,major,color:majorColors[major]||'var(--cs)'});
+  save();initCanvas();closeModal('addNodeModal');toast(`Connected with ${name}! ✦`,'success');
+  document.getElementById('nodeName').value='';
+}
+function addChallenge(){
+  const name=document.getElementById('chName').value.trim();
+  const desc=document.getElementById('chDesc').value.trim();
+  const xp=parseInt(document.getElementById('chXP').value)||100;
+  const diff=document.getElementById('chDiff').value;
+  if(!name){toast('Enter challenge name','error');return;}
+  const icons={easy:'⚡',med:'🌊',hard:'🐉'};
+  state.challenges.push({name,desc,xp,diff,icon:icons[diff]||'⚡'});
+  save();renderChallenges();closeModal('addChallengeModal');toast('Challenge created! ✦','success');
+  ['chName','chDesc','chXP'].forEach(id=>document.getElementById(id).value='');
+}
+
+// ════════════════════════════════
+//  INIT
+// ════════════════════════════════
+function init(){
+  checkOnboard();
+  renderAll();
+  initCalc();
+  if(state.onboarded){initChatbot();}
+  renderDots();
+  updateApiStatus();
+  setRing('miniRing',pomoState.time,25*60);
+  setRing('mainRing',pomoState.time,25*60);
+  const today=new Date().toDateString();
+  const last=localStorage.getItem('sf_lastday_v2');
+  if(last!==today){localStorage.setItem('sf_lastday_v2',today);state.streak++;save();}
+}
+init();
+</script>
+</body>
+</html>
